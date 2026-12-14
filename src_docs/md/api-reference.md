@@ -29,6 +29,7 @@ class Browser:
 ```
 
 **Example Usage**:
+
 ```python
 from playwrightauthor import Browser, BrowserConfig
 
@@ -74,6 +75,7 @@ class AsyncBrowser:
 ```
 
 **Example Usage**:
+
 ```python
 import asyncio
 from playwrightauthor import AsyncBrowser
@@ -160,6 +162,7 @@ class BrowserConfig:
 ```
 
 **Properties**:
+
 ```python
 @property
 def chrome_executable(self) -> str:
@@ -184,6 +187,7 @@ def validate(self) -> bool:
 ```
 
 **Example Usage**:
+
 ```python
 from playwrightauthor import BrowserConfig
 
@@ -281,6 +285,7 @@ class ChromeFinder:
 ```
 
 **Platform-specific locations**:
+
 ```python
 # Windows locations
 WINDOWS_CHROME_PATHS = [
@@ -339,6 +344,7 @@ class ChromeInstaller:
 ```
 
 **Example Usage**:
+
 ```python
 from playwrightauthor.browser.installer import ChromeInstaller
 
@@ -405,6 +411,7 @@ class ChromeProcessManager:
 ```
 
 **Example Usage**:
+
 ```python
 from playwrightauthor.browser.process import ChromeProcessManager
 
@@ -491,6 +498,7 @@ class LinkedInAuth(BaseAuth):
 ```
 
 **Example Usage**:
+
 ```python
 from playwrightauthor import Browser
 from playwrightauthor.auth import GitHubAuth
@@ -564,6 +572,7 @@ class PerformanceMonitor:
 ```
 
 **Metrics returned**:
+
 ```python
 {
     "memory_usage": 150.5,  # MB
@@ -635,6 +644,7 @@ class StateManager:
 ```
 
 **State structure**:
+
 ```python
 {
     "chrome_path": "/path/to/chrome",
@@ -736,6 +746,7 @@ class TimeoutError(PlaywrightAuthorError):
 ```
 
 **Exception handling**:
+
 ```python
 from playwrightauthor import Browser
 from playwrightauthor.exceptions import BrowserError, ConnectionError
@@ -756,26 +767,26 @@ except Exception as e:
 
 ### Configuration Environment Variables
 
-| Variable | Type | Default | Description |
-|----------|------|---------|-------------|
-| `PLAYWRIGHTAUTHOR_HEADLESS` | bool | `True` | Run browser in headless mode |
-| `PLAYWRIGHTAUTHOR_TIMEOUT` | int | `30000` | Default timeout in milliseconds |
-| `PLAYWRIGHTAUTHOR_USER_DATA_DIR` | str | `~/.cache/playwrightauthor/profile` | Browser profile directory |
-| `PLAYWRIGHTAUTHOR_CHROME_PATH` | str | `auto` | Custom Chrome executable path |
-| `PLAYWRIGHTAUTHOR_DEBUG_PORT` | int | `9222` | Chrome remote debugging port |
-| `PLAYWRIGHTAUTHOR_LOG_LEVEL` | str | `INFO` | Logging level |
-| `PLAYWRIGHTAUTHOR_LOG_FILE` | str | `None` | Log file path |
-| `PLAYWRIGHTAUTHOR_INSTALL_DIR` | str | `~/.cache/playwrightauthor/chrome` | Chrome installation directory |
+| Variable                         | Type | Default                             | Description                     |
+| -------------------------------- | ---- | ----------------------------------- | ------------------------------- |
+| `PLAYWRIGHTAUTHOR_HEADLESS`      | bool | `True`                              | Run browser in headless mode    |
+| `PLAYWRIGHTAUTHOR_TIMEOUT`       | int  | `30000`                             | Default timeout in milliseconds |
+| `PLAYWRIGHTAUTHOR_USER_DATA_DIR` | str  | `~/.cache/playwrightauthor/profile` | Browser profile directory       |
+| `PLAYWRIGHTAUTHOR_CHROME_PATH`   | str  | `auto`                              | Custom Chrome executable path   |
+| `PLAYWRIGHTAUTHOR_DEBUG_PORT`    | int  | `9222`                              | Chrome remote debugging port    |
+| `PLAYWRIGHTAUTHOR_LOG_LEVEL`     | str  | `INFO`                              | Logging level                   |
+| `PLAYWRIGHTAUTHOR_LOG_FILE`      | str  | `None`                              | Log file path                   |
+| `PLAYWRIGHTAUTHOR_INSTALL_DIR`   | str  | `~/.cache/playwrightauthor/chrome`  | Chrome installation directory   |
 
 ### Development Environment Variables
 
-| Variable | Description |
-|----------|-------------|
-| `DEBUG` | Enable Playwright debug logging |
-| `PWDEBUG` | Enable Playwright debug mode |
-| `HTTP_PROXY` | HTTP proxy server |
-| `HTTPS_PROXY` | HTTPS proxy server |
-| `NO_PROXY` | Hosts to bypass proxy |
+| Variable      | Description                     |
+| ------------- | ------------------------------- |
+| `DEBUG`       | Enable Playwright debug logging |
+| `PWDEBUG`     | Enable Playwright debug mode    |
+| `HTTP_PROXY`  | HTTP proxy server               |
+| `HTTPS_PROXY` | HTTPS proxy server              |
+| `NO_PROXY`    | Hosts to bypass proxy           |
 
 ## Type Definitions
 

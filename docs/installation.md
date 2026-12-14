@@ -11,19 +11,19 @@ nav_order: 2
 
 You need three things before PlaywrightAuthor can work:
 
-| Requirement | Why | Minimum version |
-|---|---|---|
-| **Python** | Runs your automation scripts | 3.12 |
-| **Node.js** (`npx`) | Installs Chrome for Testing | Any recent LTS |
-| **Chrome for Testing** | The browser PlaywrightAuthor controls | Stable channel |
+| Requirement            | Why                                   | Minimum version |
+| ---------------------- | ------------------------------------- | --------------- |
+| **Python**             | Runs your automation scripts          | 3.12            |
+| **Node.js** (`npx`)    | Installs Chrome for Testing           | Any recent LTS  |
+| **Chrome for Testing** | The browser PlaywrightAuthor controls | Stable channel  |
 
 > **Why "Chrome for Testing" and not my regular Chrome?**
 > Regular Chrome has restrictions that make it unreliable for persistent CDP
 > automation. Chrome for Testing is an identical build — same rendering engine,
-> same JavaScript — but distributed specifically for automated use.  It lives in
+> same JavaScript — but distributed specifically for automated use. It lives in
 > its own folder and never interferes with your everyday browser.
 
----
+______________________________________________________________________
 
 ## Step 1 — Install the Python package
 
@@ -39,7 +39,7 @@ Without `uv`, using pip:
 pip install playwrightauthor
 ```
 
----
+______________________________________________________________________
 
 ## Step 2 — Install Chrome for Testing
 
@@ -61,7 +61,7 @@ attempt to install Chrome itself:
 playwrightauthor status
 ```
 
----
+______________________________________________________________________
 
 ## Step 3 — Verify the installation
 
@@ -80,7 +80,7 @@ Data dir: /Users/you/Library/Caches/playwrightauthor/profiles/google-primary
 
 If `Chrome:` shows `None`, Chrome for Testing was not found — re-run Step 2.
 
----
+______________________________________________________________________
 
 ## Step 4 — First sign-in (one time per profile)
 
@@ -95,7 +95,7 @@ reconnect to it on the next script run.
 You only need to do this once per profile. The session is saved in the profile
 directory and reused every time.
 
----
+______________________________________________________________________
 
 ## Step 5 — Run your first script
 
@@ -110,7 +110,7 @@ with Browser(profile="google-primary", service="Gmail") as browser:
 
 If the title starts with "Inbox", you are authenticated and ready to automate.
 
----
+______________________________________________________________________
 
 ## Development installation (for contributors)
 

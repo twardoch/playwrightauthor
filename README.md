@@ -145,14 +145,14 @@ HTTP 200 at that endpoint and render the marker. A login redirect returns
 AUTH_REQUIRED without opening a visible window. Select a genuinely protected
 endpoint, not a public page. Override CfT discovery with `--executable-path=PATH`.
 
-| Session engine | Current support |
-| --- | --- |
-| chrome | Chrome for Testing, persistent native context; primary |
-| chromium / firefox | Playwright-managed browsers; install matching binaries |
-| cloak | Optional CloakBrowser; headless persistence smoke verified |
-| camoufox | Optional `playwrightauthor[camoufox]`; pinned 0.5.8 / Playwright <1.63 |
-| msedge / webkit | Not exposed by this session API; BACKEND_UNSUPPORTED |
-| lightpanda | Not exposed; no provider-login or screenshot support claimed |
+| Session engine     | Current support                                                         |
+| ------------------ | ----------------------------------------------------------------------- |
+| chrome             | Chrome for Testing, persistent native context; primary                  |
+| chromium / firefox | Playwright-managed browsers; install matching binaries                  |
+| cloak              | Optional CloakBrowser; headless persistence smoke verified              |
+| camoufox           | Optional `playwrightauthor[camoufox]`; pinned 0.5.8 / Playwright \<1.63 |
+| msedge / webkit    | Not exposed by this session API; BACKEND_UNSUPPORTED                    |
+| lightpanda         | Not exposed; no provider-login or screenshot support claimed            |
 
 For Camoufox, explicitly run `python -m camoufox fetch` after installing the extra.
 Each profile retains its generated device configuration privately. Verified here:

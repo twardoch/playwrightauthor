@@ -9,9 +9,9 @@ PlaywrightAuthor automates the full browser lifecycle—from locating or install
 PlaywrightAuthor looks for Chrome in this order:
 
 1. **Environment variable**: `PLAYWRIGHTAUTHOR_CHROME_PATH`
-2. **System installations**: Standard Chrome/Chromium locations
-3. **Downloaded instances**: Previously downloaded Chrome for Testing
-4. **Fresh download**: Latest Chrome for Testing
+1. **System installations**: Standard Chrome/Chromium locations
+1. **Downloaded instances**: Previously downloaded Chrome for Testing
+1. **Fresh download**: Latest Chrome for Testing
 
 ```python
 from playwrightauthor.browser import finder
@@ -83,6 +83,7 @@ print(f"Connected to browser: {browser}")
 PlaywrightAuthor checks over 20 locations per platform.
 
 #### Windows
+
 ```
 C:\Program Files\Google\Chrome\Application\chrome.exe
 C:\Program Files (x86)\Google\Chrome\Application\chrome.exe
@@ -92,6 +93,7 @@ C:\Program Files\Chromium\Application\chrome.exe
 ```
 
 #### macOS
+
 ```
 /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 /Applications/Chromium.app/Contents/MacOS/Chromium
@@ -101,6 +103,7 @@ C:\Program Files\Chromium\Application\chrome.exe
 ```
 
 #### Linux
+
 ```
 /usr/bin/google-chrome
 /usr/bin/google-chrome-stable
@@ -439,6 +442,7 @@ config = BrowserConfig(
 ### Common Issues
 
 1. **Port already in use**:
+
 ```python
 from playwrightauthor.browser.process import find_available_port
 
@@ -448,12 +452,14 @@ config = BrowserConfig(debug_port=port)
 ```
 
 2. **Permission errors**:
+
 ```bash
 # Fix on Linux/macOS
 chmod +x ~/.cache/playwrightauthor/chrome/*/chrome
 ```
 
 3. **Download failures**:
+
 ```python
 from playwrightauthor.browser.installer import ChromeInstaller
 

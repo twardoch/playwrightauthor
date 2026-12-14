@@ -80,8 +80,8 @@ playwrightauthor run --profile google-primary --suppress-dialog
 If automation cannot control the browser or windows do not behave as expected:
 
 1. Open System Settings.
-2. Check Privacy & Security permissions for your terminal or Python launcher.
-3. Relaunch the terminal and browser profile.
+1. Check Privacy & Security permissions for your terminal or Python launcher.
+1. Relaunch the terminal and browser profile.
 
 ## Profile State Looks Corrupt
 

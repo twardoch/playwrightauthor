@@ -8,15 +8,15 @@ This is an observed-result matrix, not a claim that all engines/providers/hardwa
 are accepted. Final delivery follows the user-selected headless sample with headed
 fallback on failure. No package publication was performed.
 
-| Hardware / engine | Native persistence and task isolation | Live Poe authorization | Full update |
-| --- | --- | --- | --- |
-| macOS arm64 / CfT 150.0.7871.24 | Pass, sync/async and real adapter/pool | User-completed manual sign-in; fresh headless probe and refreshed CLI balance pass | 497-bot headless run complete; headed incremental fallback passes with 492 current bots |
-| macOS arm64 / Chromium | Pass; Playwright 1.54 and 1.64 browser builds recorded separately | Live anonymous identity returns AUTH_REQUIRED; signed-in case not run | Not run signed-in |
-| macOS arm64 / patched Firefox | Pass; Playwright 1.54 and 1.64 browser builds recorded separately | Not tested signed-in | Not run signed-in |
-| macOS arm64 / Camoufox 156.0.1-beta.36 | Pass, installed 0.5.8 / Playwright 1.62.0; sync-to-async cookie and sampled device restart checks | Not tested | Not run |
-| macOS arm64 / Cloak 145.0.7632.109 | Pass, installed 0.6.3 / Playwright 1.62.0; sync-to-async restart checks | Not tested | Not run |
-| macOS Intel / all engines | Hardware unavailable in this workspace; not tested | Not tested | Not tested |
-| Edge / WebKit / Lightpanda | Explicit BACKEND_UNSUPPORTED in this session API | No support advertised | No support advertised |
+| Hardware / engine                      | Native persistence and task isolation                                                             | Live Poe authorization                                                             | Full update                                                                             |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| macOS arm64 / CfT 150.0.7871.24        | Pass, sync/async and real adapter/pool                                                            | User-completed manual sign-in; fresh headless probe and refreshed CLI balance pass | 497-bot headless run complete; headed incremental fallback passes with 492 current bots |
+| macOS arm64 / Chromium                 | Pass; Playwright 1.54 and 1.64 browser builds recorded separately                                 | Live anonymous identity returns AUTH_REQUIRED; signed-in case not run              | Not run signed-in                                                                       |
+| macOS arm64 / patched Firefox          | Pass; Playwright 1.54 and 1.64 browser builds recorded separately                                 | Not tested signed-in                                                               | Not run signed-in                                                                       |
+| macOS arm64 / Camoufox 156.0.1-beta.36 | Pass, installed 0.5.8 / Playwright 1.62.0; sync-to-async cookie and sampled device restart checks | Not tested                                                                         | Not run                                                                                 |
+| macOS arm64 / Cloak 145.0.7632.109     | Pass, installed 0.6.3 / Playwright 1.62.0; sync-to-async restart checks                           | Not tested                                                                         | Not run                                                                                 |
+| macOS Intel / all engines              | Hardware unavailable in this workspace; not tested                                                | Not tested                                                                         | Not tested                                                                              |
+| Edge / WebKit / Lightpanda             | Explicit BACKEND_UNSUPPORTED in this session API                                                  | No support advertised                                                              | No support advertised                                                                   |
 
 Provider method for the completed manual Poe sign-in was not recorded. It does
 not establish Google, Apple, direct email/OTP, MFA, WebAuthn or refusal-matrix

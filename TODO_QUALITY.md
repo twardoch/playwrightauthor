@@ -5,10 +5,13 @@
 ## Small-Scale Quality & Reliability Improvements
 
 ### 1. Add Explicit Unit Tests for Implicitly Tested Utilities ✅ COMPLETED
+
 **Rationale:** `helpers/interaction.py` and `helpers/extraction.py` only have implicit test coverage through dependent project integration. Explicit unit tests improve reliability and catch regressions early.
 
 **Tasks:**
+
 - [x] Create `tests/test_helpers_interaction.py`
+
   - [x] Test `scroll_page_incremental()` with mock page object
   - [x] Test window scroll (no container selector)
   - [x] Test container scroll with valid selector
@@ -17,6 +20,7 @@
   - [x] Edge case: Exception handling
 
 - [x] Create `tests/test_helpers_extraction.py`
+
   - [x] Test `extract_with_fallbacks()` sync version
     - [x] First selector succeeds
     - [x] Fallback to second/third selector
@@ -32,15 +36,18 @@
     - [x] Invalid attribute handling
 
 **Success Criteria:** ✅ ACHIEVED
+
 - ✅ 18 new tests created (13 passing, 5 skipped)
 - ✅ Comprehensive code coverage for both modules
 - ✅ All edge cases handled gracefully
 - ✅ Test execution time < 2 seconds for new tests
 
 ### 2. Register Pytest Markers to Eliminate Warnings ✅ COMPLETED
+
 **Rationale:** Test suite shows 14 warnings about unknown pytest marks (asyncio, slow, benchmark, integration). Registering markers improves test organization and removes noise.
 
 **Tasks:**
+
 - [x] Add pytest marker registration to `pyproject.toml`:
   ```toml
   [tool.pytest.ini_options]
@@ -55,15 +62,19 @@
 - [~] Update test documentation with marker usage examples (deferred)
 
 **Success Criteria:** ✅ ACHIEVED
+
 - ✅ Zero marker warnings in test output (12 warnings eliminated)
 - ✅ All 4 markers properly registered
 - ~ Documentation update deferred (markers are self-documenting in pyproject.toml)
 
 ### 3. Add `this_file` Tracking to Test Files ✅ COMPLETED
+
 **Rationale:** Consistency with project standards - all source files have `this_file` comments, but test files don't. This improves navigability and matches established patterns.
 
 **Tasks:**
+
 - [x] Verified `this_file` comments in all test files:
+
   - [x] `tests/test_helpers_timing.py` (already had it)
   - [x] `tests/test_utils_html.py` (already had it)
   - [x] `tests/test_helpers_interaction.py` (added during creation)
@@ -71,9 +82,11 @@
   - [x] All other test files in tests/ directory (verified - all present)
 
 - [x] Format: `# this_file: playwrightauthor/tests/test_<module>.py`
+
 - [x] Placement verified: After shebang/before docstring
 
 **Success Criteria:** ✅ ACHIEVED
+
 - ✅ All test files have `this_file` tracking
 - ✅ Paths are relative to project root
 - ✅ No leading `./` in paths
@@ -82,8 +95,8 @@
 ## Implementation Order ✅ COMPLETED
 
 1. ✅ **Task 2** (Pytest markers) - Completed in 5 minutes
-2. ✅ **Task 3** (this_file tracking) - Completed in 2 minutes (already done)
-3. ✅ **Task 1** (Unit tests) - Completed in 30 minutes
+1. ✅ **Task 3** (this_file tracking) - Completed in 2 minutes (already done)
+1. ✅ **Task 1** (Unit tests) - Completed in 30 minutes
 
 ## Actual Effort
 

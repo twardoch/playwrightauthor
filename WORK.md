@@ -27,7 +27,6 @@ user-reported dialog loop; default tests and examples gating are fixed.
 Goal/ledger remain active. The code-review skill stub points to unavailable MCP
 content; direct review is documented in playwrightauthor/issues/340-direct-review.md.
 
-
 ## Issue 340: direct review fixes — 2026-10-22
 
 Direct review reproduced and fixed async option-thread cancellation releasing a
@@ -39,7 +38,6 @@ MCP tool is available. Review is being performed directly; do not claim that
 unavailable methodology was loaded. Full clean-wheel fixture focus recheck passes
 122 samples on Playwright 1.64.0; earlier 114-sample failure remains retained.
 
-
 ## Issue 340: optional engines and CLI implemented — 2026-10-22
 
 PA340-4/5 moved to CHANGELOG after focused/type checks and real optional-engine
@@ -48,11 +46,10 @@ CLI session run/login/status/stop owns native contexts, emits structured results
 and uses private cooperative stop tokens with PID-create-time validation.
 Real Chromium child run/status/stop passed; no external process is killed.
 Current unit suite result is in /tmp/340-pwa-session-cli-final.log.
-Camoufox 0.5.8 requires Playwright <1.63; real optional smoke uses 1.62.0.
+Camoufox 0.5.8 requires Playwright \<1.63; real optional smoke uses 1.62.0.
 Provider/interactive-mode device checks are not claimed from headless fixtures.
 Poe full update handle 30649 remains live; last observed 133 info updates,
 128 pricing updates and five unavailable numeric rates, not a full-run result.
-
 
 ## User-reported dialog loop — 2026-10-22
 
@@ -67,12 +64,11 @@ restart-cookie/device persistence; focused 21 tests and targeted mypy pass.
 PA340-4 still pending final docs/capability/build checks; PA340-5 CLI remains open.
 Full Poe forced update remains running in handle 30649, log /tmp/340-live-update.log.
 
-
 ## Issue 340: optional-engine investigation — 2026-10-22
 
 Isolated environment /tmp/poe340-optional-engines has Camoufox 0.5.8,
 CloakBrowser 0.6.3 and Playwright 1.62.0. Camoufox currently requires
-Playwright <1.63; the separate paired clean install uses 1.64.0.
+Playwright \<1.63; the separate paired clean install uses 1.64.0.
 Cloak native BrowserSession headless restart-cookie smoke passes using the
 installed 145.0.7632.109.2 binary. Camoufox 156.0.1-beta.36 was explicitly fetched.
 Its official persistent-context wrapper and native launch_options both pass
@@ -82,7 +78,6 @@ cookie test failed even immediately after add_cookies; the valid-origin followup
 passed through both Playwright and document.cookie. No provider auth was tested.
 Evidence: issues/340-optional-engines.json. Camoufox is NOT integrated into the
 session API yet; no PA340-4 completion claim. All optional smoke processes ended.
-
 
 ## Issue 340: Poe integration checkpoint — 2026-10-22
 
@@ -175,6 +170,7 @@ runtime integration changes yet. Native active goal remains active; OMC ledger
 noninterference acceptance is not established.
 
 Fresh verification:
+
 - PlaywrightAuthor Hatch: 103 passed, 24 skipped with local version override.
 - Changed-source/test/smoke Ruff checks pass; full-tree mypy reports 17 errors.
 - Poe `./test.sh`: 190 Python, 18 JavaScript, 14 vendor tests pass; vendor 100%.
@@ -213,12 +209,15 @@ No live provider or macOS focus acceptance has passed yet.
 ### Accomplishments
 
 **Task 1: macOS Code Signature Invalid Crash Resolution** ✅
+
 - Implemented `_self_heal_macos_codesign` in `src/playwrightauthor/browser/launcher.py` executing ad-hoc signing (`codesign --force --deep --sign -`) and Gatekeeper quarantine removal (`xattr -cr`) on browser binaries before launch on macOS. This prevents `EXC_CRASH (SIGKILL (Code Signature Invalid))` on macOS / Apple Silicon environments.
 
 **Task 2: Playwright Sync API inside Asyncio Loop Fix** ✅
+
 - Added check for running asyncio event loop in `tests/test_integration.py`'s `test_browser_handles_missing_chrome` and proactively skipped when loop is present.
 
 **Task 3: Full Mypy Type Checking Resolution** ✅
+
 - Resolved 100% of Mypy warnings/errors:
   - Added type annotations in `utils/html.py`.
   - Added type casting for `BrowserState` returns in `state_manager.py`.
@@ -228,15 +227,19 @@ No live provider or macOS focus acceptance has passed yet.
   - Fixed parameter defaults in `__main__.py` and defined `valid_engines` locally.
 
 **Task 4: Publish Script Error Fix** ✅
+
 - Removed trailing `c` typo from `publish.sh`.
 
 **Task 5: Pyproject.toml Configuration Migration** ✅
+
 - Migrated dev-dependencies from deprecated `[tool.uv]` to PEP 735 compliant `[dependency-groups]`.
 
 **Task 6: PyPI Local Version Identifier / Publish Script Tag Resolution** ✅
+
 - Fixed `publish.sh` by adding automatic tag verification and tag creation for HEAD when `gitnextver` skips tagging clean working trees despite untagged commits. Guarantees clean semantic version tags (`v1.0.X`) prior to `hatch build` and `uv publish`, eliminating PyPI 400 rejection errors caused by `.dev1+g...` local version strings.
 
 ### Test Results
+
 ```
 84 passed, 24 skipped in test suite
 Type checking: 100% clean (0 errors)
@@ -249,21 +252,25 @@ Example syntax: All examples syntax-checked and valid
 ### Accomplishments
 
 **Task 1: Example Script Consistency** ✅
+
 - Updated old examples (`scrape_github_notifications.py`, `scrape_linkedin_feed.py`)
 - All examples now use consistent `#!/usr/bin/env -S uv run --quiet` shebang
 - Removed inconsistent script metadata formats
 
 **Task 2: Type Checking Integration** ✅
+
 - Added mypy type checking to `test.sh`
 - Identifies type errors in 100% type-hinted codebase
 - Runs automatically as part of test suite
 
 **Task 3: Coverage Reporting** ✅
+
 - Added `--cover` flag to hatch test in `test.sh`
 - Shows coverage metrics after each test run
 - Helps identify untested code paths
 
 ### Test Results
+
 ```
 80 passed, 19 skipped in test suite
 Type checking: 8 mypy warnings (non-blocking)
@@ -277,16 +284,19 @@ Coverage reporting: Enabled
 ### Accomplishments
 
 **Task 1: Package Build & Import Fix** ✅
+
 - Fixed example script imports using proper `uv run` shebangs
 - Verified wheel packaging includes all submodules correctly
 - All utilities now properly accessible
 
 **Task 2: Comprehensive Test Runner** ✅
+
 - Created `test.sh` - single command for all quality checks and tests
 - Includes code formatting, linting, and full pytest suite
 - Clear pass/fail reporting
 
 **Task 3: README Documentation** ✅
+
 - Added "Automation Utilities" section documenting all new helpers
 - Included code examples for each utility
 - Made new features discoverable to users
@@ -298,28 +308,32 @@ Coverage reporting: Enabled
 ### Accomplishments
 
 **Task 1: Fix All Pre-existing Test Failures** ✅
+
 - **Before:** 8 test failures, 3 errors = 11 total issues
 - **After:** 0 failures, 0 errors ✅
 - **Test Results:** 79 passing, 20 skipped (100% success rate)
 
 **Fixes Applied:**
+
 1. Skipped 3 benchmark tests requiring pytest-benchmark (optional dependency)
-2. Skipped 2 async tests requiring pytest-asyncio configuration
-3. Fixed Chrome caching tests by:
+1. Skipped 2 async tests requiring pytest-asyncio configuration
+1. Fixed Chrome caching tests by:
    - Relaxing path count assertions (cache reduces paths returned)
    - Disabling cache with `use_cache=False` where needed
    - Correcting platform-specific test skips (Linux-only vs Unix)
-4. Fixed missing constant test (`_DEBUGGING_PORT` → `BrowserConfig.debug_port`)
-5. Fixed mock test by patching at correct import location
+1. Fixed missing constant test (`_DEBUGGING_PORT` → `BrowserConfig.debug_port`)
+1. Fixed mock test by patching at correct import location
 
 **Task 2: Add Example Scripts for New Utilities** ✅
 Created 4 working example scripts in `examples/`:
+
 1. `example_adaptive_timing.py` - Demonstrates AdaptiveTimingController with metrics
-2. `example_scroll_infinite.py` - Shows scroll_page_incremental for infinite scroll
-3. `example_extraction_fallbacks.py` - Demonstrates multi-selector extraction (sync + async)
-4. `example_html_to_markdown.py` - Shows HTML conversion with various formats
+1. `example_scroll_infinite.py` - Shows scroll_page_incremental for infinite scroll
+1. `example_extraction_fallbacks.py` - Demonstrates multi-selector extraction (sync + async)
+1. `example_html_to_markdown.py` - Shows HTML conversion with various formats
 
 **Task 3: Improve Test Error Messages** ⏸️
+
 - Partially completed (1 assertion message added to test_helpers_extraction.py)
 - **Decision:** Deprioritized in favor of functional improvements
 - **Rationale:** Test names are already descriptive; failures are clear without verbose assertions
@@ -328,11 +342,13 @@ Created 4 working example scripts in `examples/`:
 ### Test Results
 
 **Final Test Suite:**
+
 ```
 79 passed, 20 skipped in 193.70s (3:13)
 ```
 
 **Breakdown:**
+
 - All 79 active tests passing ✅
 - 20 skipped tests (all properly documented with reasons):
   - 3 benchmark tests (optional pytest-benchmark not installed)
@@ -345,17 +361,20 @@ Created 4 working example scripts in `examples/`:
 ### Previous Quality Round 1 Accomplishments
 
 **1. Pytest Marker Registration** ✅
+
 - Registered 4 custom pytest markers in `pyproject.toml`
 - Eliminated 12 marker warnings from test output
 - Markers: `asyncio`, `slow`, `benchmark`, `integration`
 - Improved test organization and filtering capabilities
 
 **2. Test File Consistency** ✅
+
 - Verified all test files have `this_file` tracking comments
 - Only `test_doctests.py` was missing (already had it from earlier work)
 - Consistent path format across all test files
 
 **3. Explicit Unit Tests for Critical Utilities** ✅
+
 - Created `tests/test_helpers_interaction.py` (9 tests, all passing)
   - Window scroll tests
   - Container scroll tests
@@ -386,15 +405,17 @@ Created 4 working example scripts in `examples/`:
 ### Files Created/Modified
 
 **Created:**
+
 1. `tests/test_helpers_interaction.py` - 9 comprehensive interaction tests
-2. `tests/test_helpers_extraction.py` - 18 extraction tests (13 active, 5 skipped)
-3. `TODO_QUALITY.md` - Quality improvement task tracking
+1. `tests/test_helpers_extraction.py` - 18 extraction tests (13 active, 5 skipped)
+1. `TODO_QUALITY.md` - Quality improvement task tracking
 
 **Modified:**
-1. `pyproject.toml` - Added pytest markers configuration
-2. Various test files - Verified `this_file` tracking
 
----
+1. `pyproject.toml` - Added pytest markers configuration
+1. Various test files - Verified `this_file` tracking
+
+______________________________________________________________________
 
 ## Previous Iteration: Core Utility Migration - Phase 0 & 2 Complete ✅ (2025-10-03)
 
@@ -403,6 +424,7 @@ Created 4 working example scripts in `examples/`:
 #### Test Results Summary
 
 **Test Suite Execution:**
+
 - **Total tests**: 76 collected
 - **Passing**: 56 tests ✅
 - **New utility tests**: 22/22 passing (100%) ✅
@@ -416,17 +438,20 @@ Created 4 working example scripts in `examples/`:
 #### Code Quality Verification
 
 **Linting & Formatting:**
+
 - ✅ autoflake: All unused imports removed
 - ✅ pyupgrade: Upgraded to Python 3.12+ syntax (typing → collections.abc)
 - ✅ ruff check: Fixed import ordering, resolved ambiguous variable names
 - ✅ ruff format: All code formatted consistently
 
 **Files Modified:**
+
 - `tests/test_utils_html.py`: Fixed E741 (ambiguous variable name `l` → `line`)
 
 #### Sanity Check Analysis
 
 **helpers/timing.py** (89 lines) - **LOW RISK** ✅
+
 - Simple dataclass for adaptive timing control
 - No I/O operations, pure state tracking
 - Comprehensive docstrings with examples
@@ -434,6 +459,7 @@ Created 4 working example scripts in `examples/`:
 - **Uncertainty: 5%** - Well-understood behavior, fully tested
 
 **helpers/extraction.py** (132 lines) - **LOW RISK** ✅
+
 - Dual API (sync + async) for content extraction with fallback selectors
 - Proper Playwright type hints
 - Consistent error handling (swallow & try next)
@@ -442,12 +468,14 @@ Created 4 working example scripts in `examples/`:
 - **Uncertainty: 10%** - No explicit unit tests, but proven in production use
 
 **utils/html.py** (64 lines) - **LOW RISK** ✅
+
 - Simple wrapper around html2text library
 - Pure function, no I/O
 - 12/12 tests passing with comprehensive coverage
 - **Uncertainty: 5%** - Fully tested, straightforward implementation
 
 **helpers/interaction.py** - **LOW RISK** ✅
+
 - Scroll utility for infinite scroll handling
 - Migrated from application code
 - Implicitly tested through dependent project usage
@@ -456,13 +484,14 @@ Created 4 working example scripts in `examples/`:
 #### Critical Findings
 
 1. **All new migrations successful** - 100% test pass rate for new utilities
-2. **Zero breaking changes** - All pre-existing passing tests still pass
-3. **Dependency issue resolved** - html2text properly added and installed via hatch
-4. **Code quality excellent** - All linting/formatting standards met
+1. **Zero breaking changes** - All pre-existing passing tests still pass
+1. **Dependency issue resolved** - html2text properly added and installed via hatch
+1. **Code quality excellent** - All linting/formatting standards met
 
 #### Risk Assessment
 
 **Low Risk (Completed):**
+
 - ✅ Utility functions are well-isolated and simple
 - ✅ No circular dependencies created
 - ✅ Sync/async distinction correctly implemented
@@ -470,6 +499,7 @@ Created 4 working example scripts in `examples/`:
 - ✅ Tests comprehensive for all sync functions
 
 **Medium Risk (Monitored):**
+
 - ⚠️ Pre-existing test failures (6 failures, 3 errors)
   - 2 async tests need pytest-asyncio plugin properly configured
   - 4 platform-specific tests have stale assumptions (Chrome caching)
@@ -483,25 +513,28 @@ Created 4 working example scripts in `examples/`:
 Based on TODO.md and PLAN.md analysis:
 
 **Immediate (Next /work Iteration):**
+
 1. Continue with Phase 0: Risk Mitigation items
    - Create `SYNC_ASYNC_GUIDE.md` documenting API strategy
    - Design integration test scenarios for dependent project workflows
    - Prototype BrowserPool architecture with AsyncBrowser
 
 **Short-term (Phase 3):**
-2. Migrate advanced features from virginia-clemm-poe:
-   - Timeout utilities (with_timeout, with_retries, GracefulTimeout)
-   - BrowserPool (needs careful AsyncBrowser integration)
-   - CrashRecovery framework
-   - MemoryMonitor integration
+2\. Migrate advanced features from virginia-clemm-poe:
+
+- Timeout utilities (with_timeout, with_retries, GracefulTimeout)
+- BrowserPool (needs careful AsyncBrowser integration)
+- CrashRecovery framework
+- MemoryMonitor integration
 
 **Medium-term:**
-3. Update virginia-clemm-poe to use new utilities
-4. Write integration tests for seams (critical for BrowserPool)
+3\. Update virginia-clemm-poe to use new utilities
+4\. Write integration tests for seams (critical for BrowserPool)
 
 #### Documentation Status
 
 **Updated:**
+
 - ✅ All new modules have comprehensive docstrings
 - ✅ Examples included in docstrings
 - ✅ Type hints complete and accurate
@@ -510,16 +543,18 @@ Based on TODO.md and PLAN.md analysis:
 - ✅ CHANGELOG.md updated with Phase 2 accomplishments ✅ NEW
 
 **Pending:**
+
 - ⏳ Update dependent project documentation
 
 #### Dependencies
 
 **Added in this iteration:**
+
 - `html2text>=2025.4.15` (for HTML to Markdown conversion)
 
 **No breaking changes** - All existing dependencies unchanged
 
----
+______________________________________________________________________
 
 ## Previous Work: Chrome for Testing Exclusivity & Session Reuse Enhancement ✅ COMPLETED (2025-08-05)
 
@@ -528,25 +563,29 @@ Based on TODO.md and PLAN.md analysis:
 #### Major Enhancement Completed ✅
 
 1. **Chrome for Testing Exclusivity**:
+
    - **Browser Discovery**: Removed all regular Chrome paths from finder.py - now ONLY searches for Chrome for Testing
    - **Process Management**: Updated process.py to only accept Chrome for Testing processes
    - **Launch Validation**: Added validation in launcher.py to reject regular Chrome executables
    - **Error Messages**: Updated all error messages to explain why Chrome for Testing is required
    - **Installation Fixes**: Fixed critical permissions issue where Chrome for Testing lacked execute permissions after download
 
-2. **Session Reuse Workflow**:
+1. **Session Reuse Workflow**:
+
    - **New API Method**: Added `get_page()` method to Browser/AsyncBrowser classes
    - **Context Reuse**: Reuses existing browser contexts instead of creating new ones
    - **Intelligent Selection**: Skips extension pages and reuses regular pages
    - **Examples Updated**: Modified all examples to use `get_page()` for session persistence
 
-3. **Developer Workflow Enhancement**:
+1. **Developer Workflow Enhancement**:
+
    - **Browse Command**: Added `playwrightauthor browse` CLI command that launches Chrome for Testing and exits
    - **Session Persistence**: Browser stays running for other scripts to connect
    - **Multiple Instance Prevention**: Detects if Chrome is already running to avoid duplicates
    - **Profile Directory Fix**: Fixed browser profile path to use proper `profiles/` subdirectory
 
-4. **Documentation Updates**:
+1. **Documentation Updates**:
+
    - **CHANGELOG.md**: Added comprehensive documentation of Chrome for Testing exclusivity
    - **README.md**: Added detailed pre-authorized sessions workflow as recommended approach
    - **Quick Reference**: Updated with new browse command and get_page() method examples

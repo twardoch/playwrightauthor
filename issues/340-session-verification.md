@@ -16,10 +16,7 @@ Because these source checkouts lack usable VCS version metadata, use
 `SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0` for local development builds/tests only.
 
 - `uvx hatch test`: 137 passed, 24 skipped.
-- `uv run --with pytest-cov pytest tests/test_sessions.py tests/test_profile_ownership.py
-  --cov=playwrightauthor.sessions --cov=playwrightauthor.profiles
-  --cov=playwrightauthor.session_options --cov=playwrightauthor.session_runtime
-  --cov-report=term-missing --cov-fail-under=80`: 34 passed, 92.14% coverage.
+- `uv run --with pytest-cov pytest tests/test_sessions.py tests/test_profile_ownership.py --cov=playwrightauthor.sessions --cov=playwrightauthor.profiles --cov=playwrightauthor.session_options --cov=playwrightauthor.session_runtime --cov-report=term-missing --cov-fail-under=80`: 34 passed, 92.14% coverage.
 - Ruff lint/format on changed source/tests/scripts passes; targeted mypy for
   sessions/options/runtime/profiles passes. Full-tree mypy has 17 existing errors.
 - `uv run playwright install chromium firefox` installs version-matched browsers.

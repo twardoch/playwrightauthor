@@ -28,20 +28,20 @@ All notable changes to this project will be documented in this file.
   added bots have prices. Temporary verification output preserves the original
   dataset; no site deployment or package publication is performed.
 
-
 - Final direct regression: PlaywrightAuthor 159 passed / 24 skipped; Poe 228
   passed. Seven new PlaywrightAuthor modules and five Poe integration modules
   pass targeted type checks. Pricing JavaScript tests pass; all 31 browser
   examples skip without their explicit live opt-in.
+
 - Full headless Poe verification saved 497 valid unique bot records: 476 scraped
   prices, 20 undisclosed rates and one rendering timeout. The three-bot headless
   sample updated two bots and repeated the timeout for `glm-5.3-zai`.
+
 - The user selected traditional headed fallback on sample failure, then commit
   and push. The fallback uses the complete headless catalogue as input to a
   normal incremental update, retrying its 21 entries without scraped prices.
   Full forced headed/headless parity and unmeasured provider/hardware coverage
   remain separate follow-up work; no universal browser/provider claim is made.
-
 
 ### Issue 340 — controlled macOS attention evidence (2026-10-22)
 
@@ -54,7 +54,6 @@ All notable changes to this project will be documented in this file.
   focused-object changes are retained without assigning a cause.
 - Actual text delivery, Stage Manager layout, other hardware and provider-matrix
   acceptance remain separate; full update/parity gates are not marked complete.
-
 
 ### Issue 340 — cancellation and ownership review fixes (2026-10-22)
 
@@ -83,7 +82,6 @@ All notable changes to this project will be documented in this file.
 - Explicit login suppresses extra modal notices and preserves the browser's manual
   redirects/MFA flow. Live provider behavior and full noninterference remain open.
 
-
 ### Prevent test-run dialog loops (2026-10-22)
 
 - Default pytest discovery now targets the offline tests directory. Live browser
@@ -91,7 +89,6 @@ All notable changes to this project will be documented in this file.
 - Unit tests intercept the native-dialog entry point; notification-content tests
   can still replace that mock. The interrupted root run accidentally collected
   live examples and displayed repeated pytest-default notices.
-
 
 ### Issue 340 — verified profile ownership and context sessions (2026-10-22)
 
@@ -210,10 +207,12 @@ All notable changes to this project will be documented in this file.
 **Date:** 2025-10-03
 
 - **Example Script Consistency:**
+
   - Updated all example scripts to use consistent `#!/usr/bin/env -S uv run --quiet` shebang
   - Standardized format across `scrape_github_notifications.py` and `scrape_linkedin_feed.py`
 
 - **Enhanced Test Infrastructure:**
+
   - Added mypy type checking to `test.sh`
   - Added coverage reporting with `--cover` flag
   - Test suite now includes: formatting, type checking, coverage, and validation
@@ -225,16 +224,19 @@ All notable changes to this project will be documented in this file.
 **Date:** 2025-10-03
 
 - **Test Infrastructure:**
+
   - Created `test.sh` - comprehensive test runner
   - Single command runs code quality + pytest + example validation
   - Streamlined development workflow
 
 - **README Documentation:**
+
   - Added "Automation Utilities" section
   - Documented all new helper modules with examples
   - Made new features discoverable to users
 
 - **Example Scripts:**
+
   - Fixed shebang for proper `uv run` execution
   - All 4 examples now importable and runnable
 
@@ -250,16 +252,18 @@ All notable changes to this project will be documented in this file.
 - **Fixed 11 issues:** 8 test failures + 3 errors
 
 **Fixes Applied:**
+
 1. **Benchmark tests** (3 tests) - Skipped tests requiring optional `pytest-benchmark` dependency
-2. **Async tests** (2 tests) - Skipped tests requiring `pytest-asyncio` configuration
-3. **Chrome caching tests** (4 tests):
+1. **Async tests** (2 tests) - Skipped tests requiring `pytest-asyncio` configuration
+1. **Chrome caching tests** (4 tests):
    - Relaxed path count assertions to account for Chrome for Testing cache
    - Added `use_cache=False` parameter to bypass cached paths in tests
    - Corrected platform-specific skip conditions (Linux-only vs Unix)
-4. **Missing constant test** (1 test) - Updated `_DEBUGGING_PORT` import to use `BrowserConfig.debug_port`
-5. **Mock test** (1 test) - Fixed patch location to match actual import path in `browser_manager`
+1. **Missing constant test** (1 test) - Updated `_DEBUGGING_PORT` import to use `BrowserConfig.debug_port`
+1. **Mock test** (1 test) - Fixed patch location to match actual import path in `browser_manager`
 
 **Example Scripts Created:**
+
 - `examples/example_adaptive_timing.py` - AdaptiveTimingController demonstration
 - `examples/example_scroll_infinite.py` - Infinite scroll handling
 - `examples/example_extraction_fallbacks.py` - Multi-selector extraction (sync + async)
@@ -274,6 +278,7 @@ All notable changes to this project will be documented in this file.
 Successfully extracted and migrated domain-agnostic utilities from application-level projects into the core playwrightauthor library for reuse across multiple projects.
 
 - **Helper Utilities Module** (`playwrightauthor.helpers`):
+
   - `AdaptiveTimingController` - Adaptive timing control based on success/failure patterns
     - Dynamically adjusts wait times and timeouts based on success/failure
     - Speeds up after 3 consecutive successes (20% faster wait, 10% faster timeout)
@@ -292,6 +297,7 @@ Successfully extracted and migrated domain-agnostic utilities from application-l
     - **Use case:** Robust content extraction when UI structure varies
 
 - **HTML Utilities Module** (`playwrightauthor.utils.html`):
+
   - `html_to_markdown()` - Convert HTML to clean Markdown using html2text
     - Configurable options for links, images, and line wrapping
     - Clean whitespace handling and excessive blank line removal
@@ -299,6 +305,7 @@ Successfully extracted and migrated domain-agnostic utilities from application-l
     - **Use case:** Converting scraped HTML to readable Markdown for logging/storage
 
 - **Documentation & Guidelines**:
+
   - `SYNC_ASYNC_GUIDE.md` - Comprehensive guide for sync/async API strategy ✅ NEW
     - Decision matrix for when to provide sync, async, or both APIs
     - Classification of all utilities with rationale
@@ -307,9 +314,11 @@ Successfully extracted and migrated domain-agnostic utilities from application-l
     - Migration examples from sync to async
 
 - **New Dependency**:
+
   - Added `html2text>=2025.4.15` for HTML to Markdown conversion
 
 - **Comprehensive Test Suite**:
+
   - 22 new unit tests for helper utilities ✅
   - 100% pass rate on all new tests
   - Test coverage for edge cases, error conditions, and normal operation
@@ -335,6 +344,7 @@ See PLAN.md Phase 7 for detailed improvement opportunities. Key highlights:
 ### Migration Notes
 
 Projects using playwrightauthor can now import these utilities instead of maintaining their own copies:
+
 - `from playwrightauthor.helpers.timing import AdaptiveTimingController`
 - `from playwrightauthor.helpers.interaction import scroll_page_incremental`
 - `from playwrightauthor.helpers.extraction import extract_with_fallbacks, async_extract_with_fallbacks`
@@ -347,6 +357,7 @@ See migration example in playpi project.
 #### 🚀 Chrome for Testing Exclusivity & Session Reuse ✅ MAJOR ENHANCEMENT
 
 - **Exclusive Chrome for Testing Support**:
+
   - PlaywrightAuthor now exclusively uses Chrome for Testing (not regular Chrome)
   - Google has disabled CDP automation with user profiles in regular Chrome
   - Chrome for Testing is the official Google build designed for automation
@@ -355,6 +366,7 @@ See migration example in playpi project.
   - Comprehensive permission fixes for Chrome for Testing on macOS (all helper executables)
 
 - **Session Reuse Workflow**:
+
   - New `get_page()` method on Browser/AsyncBrowser classes for session reuse
   - Reuses existing browser contexts and pages instead of creating new ones
   - Maintains authenticated sessions across script runs without re-login
@@ -362,18 +374,20 @@ See migration example in playpi project.
   - Perfect for workflows that require persistent authentication state
 
 - **Developer Workflow Enhancement**:
+
   - New `playwrightauthor browse` CLI command launches Chrome for Testing in CDP mode
   - Browser stays running after command exits for other scripts to connect
   - Detects if Chrome is already running to avoid multiple instances
   - Enables manual login once, then automated scripts can reuse the session
   - Example workflow:
     1. Run `playwrightauthor browse` to launch browser
-    2. Manually log into services (Gmail, GitHub, LinkedIn, etc.)
-    3. Run automation scripts that use `browser.get_page()` to reuse sessions
+    1. Manually log into services (Gmail, GitHub, LinkedIn, etc.)
+    1. Run automation scripts that use `browser.get_page()` to reuse sessions
 
 ### Fixed
 
 - **Chrome Process Management** (2025-08-06):
+
   - Now automatically kills Chrome for Testing processes running without debug port and relaunches them
   - Removed the requirement for users to manually close Chrome when it's running without debugging
   - `ensure_browser()` now properly launches Chrome after killing non-debug instances
@@ -381,6 +395,7 @@ See migration example in playpi project.
   - This ensures automation always works without manual intervention and browser status can be verified
 
 - **Chrome for Testing Installation**:
+
   - Fixed critical issue where Chrome for Testing lacked execute permissions after download
   - Added comprehensive permission setting for all executables in Chrome.app bundle
   - Fixed helper executables (chrome_crashpad_handler, etc.) permission issues
@@ -408,12 +423,14 @@ See migration example in playpi project.
 #### 🎯 Visual Documentation & Architecture Excellence ✅ COMPLETED
 
 - **Comprehensive Authentication Guides**:
+
   - Step-by-step authentication guides for Gmail, GitHub, LinkedIn with detailed code examples
   - Service-specific troubleshooting with common issues and solutions
   - Interactive troubleshooting flowcharts using Mermaid diagrams
   - Security best practices and monitoring guidance for each service
 
 - **Complete Architecture Documentation**:
+
   - Detailed browser lifecycle management flow diagrams with Mermaid
   - Component interaction architecture visualization with sequence diagrams
   - Error handling and recovery workflow charts
@@ -422,6 +439,7 @@ See migration example in playpi project.
 #### 🖥️ Platform-Specific Documentation Excellence ✅ COMPLETED
 
 - **macOS Platform Guide**:
+
   - Complete M1/Intel architecture differences with detection and optimization
   - Comprehensive security permissions guide (Accessibility, Screen Recording, Full Disk Access)
   - Homebrew integration for both Intel and Apple Silicon architectures
@@ -429,6 +447,7 @@ See migration example in playpi project.
   - Performance optimization with macOS-specific Chrome flags
 
 - **Windows Platform Guide**:
+
   - UAC considerations with programmatic elevation and admin privilege checking
   - Comprehensive antivirus whitelisting (Windows Defender exclusions management)
   - PowerShell execution policies with script integration and policy management
@@ -436,6 +455,7 @@ See migration example in playpi project.
   - Corporate proxy configuration and Windows services integration
 
 - **Linux Platform Guide**:
+
   - Distribution-specific Chrome installation for Ubuntu/Debian, Fedora/CentOS/RHEL, Arch, Alpine
   - Comprehensive Docker configuration with multi-stage builds and Kubernetes deployment
   - Display server configuration (X11, Wayland, Xvfb) with virtual display management
@@ -454,6 +474,7 @@ See migration example in playpi project.
 #### 🔗 Documentation Link Checking System ✅ COMPLETED
 
 - **Automated Link Validation**:
+
   - Comprehensive link checker script (`scripts/check_links.py`) with full markdown support
   - Validates both internal links (files and sections) and external URLs
   - Concurrent processing with configurable workers and timeout settings
@@ -461,6 +482,7 @@ See migration example in playpi project.
   - Found and catalogued 51 broken links across 18 documentation files
 
 - **CI/CD Integration**:
+
   - GitHub Actions workflow (`.github/workflows/link-check.yml`) for automated checking
   - PR integration with intelligent commenting and result summaries
   - Weekly scheduled runs to catch external link rot
@@ -468,6 +490,7 @@ See migration example in playpi project.
   - Artifact storage and professional reporting with truncation handling
 
 - **Professional Features**:
+
   - HTTP retry logic with proper User-Agent headers
   - Caching system to avoid duplicate external URL checks
   - JSON output support for programmatic integration
@@ -477,6 +500,7 @@ See migration example in playpi project.
 #### ♿ Documentation Accessibility Testing System ✅ COMPLETED
 
 - **Comprehensive Accessibility Validation**:
+
   - Advanced accessibility checker script (`scripts/check_accessibility.py`) with WCAG 2.1 compliance
   - Multi-category analysis: heading structure, image alt text, link quality, table accessibility
   - Language clarity checking and list structure validation
@@ -484,6 +508,7 @@ See migration example in playpi project.
   - Found and catalogued 118 accessibility violations across 18 documentation files
 
 - **WCAG 2.1 & Section 508 Compliance**:
+
   - Heading hierarchy validation (H1→H2→H3 structure enforcement)
   - Image alt text quality assessment with generic text detection
   - Link text accessibility validation (eliminates "click here" patterns)
@@ -491,6 +516,7 @@ See migration example in playpi project.
   - Language clarity analysis for cognitive accessibility
 
 - **Enterprise CI/CD Integration**:
+
   - GitHub Actions workflow (`.github/workflows/accessibility-check.yml`) for automated testing
   - PR integration with detailed accessibility violation reports and remediation guidance
   - Weekly scheduled compliance monitoring with automatic issue creation
@@ -498,6 +524,7 @@ See migration example in playpi project.
   - Professional reporting with WCAG 2.1 Success Criteria mapping
 
 - **Professional Quality Assurance**:
+
   - 6 major accessibility categories validated automatically
   - Severity-based issue classification with actionable recommendations
   - CI/CD artifact storage with 30-day retention
@@ -505,6 +532,7 @@ See migration example in playpi project.
   - Comprehensive remediation guidance with specific fix instructions
 
 ### Planned Features
+
 - Enhanced documentation with visual guides and workflow diagrams
 - Plugin architecture for extensibility
 - Advanced browser profile management with encryption
@@ -517,6 +545,7 @@ See migration example in playpi project.
 #### 🔍 Production Monitoring & Automatic Recovery ✅ MAJOR MILESTONE
 
 - **Browser Health Monitoring System**:
+
   - Continuous health monitoring with configurable check intervals (5-300 seconds)
   - Chrome DevTools Protocol (CDP) connection health checks
   - Browser process lifecycle monitoring with crash detection
@@ -524,6 +553,7 @@ See migration example in playpi project.
   - Background monitoring threads for sync and async browser instances
 
 - **Automatic Crash Recovery**:
+
   - Smart browser restart logic with configurable retry limits
   - Exponential backoff for restart attempts
   - Graceful connection cleanup before restart
@@ -531,6 +561,7 @@ See migration example in playpi project.
   - Maintains profile and authentication state across restarts
 
 - **Comprehensive Monitoring Configuration**:
+
   - New `MonitoringConfig` class with full control over monitoring behavior
   - Enable/disable monitoring, crash recovery, and metrics collection
   - Configurable check intervals and restart limits
@@ -538,6 +569,7 @@ See migration example in playpi project.
   - Integration with existing configuration management system
 
 - **Production Metrics & Diagnostics**:
+
   - Real-time performance metrics (memory usage, CPU usage, page count)
   - CDP response time tracking for connection health
   - Detailed crash and restart statistics
@@ -564,6 +596,7 @@ See migration example in playpi project.
 #### 🎯 Smart Error Recovery & User Guidance
 
 - **Enhanced Exception System**:
+
   - Base `PlaywrightAuthorError` class now includes "Did you mean...?" suggestions
   - All exceptions provide actionable solutions with specific commands to run
   - Context-aware error messages with pattern matching for common issues
@@ -571,17 +604,20 @@ See migration example in playpi project.
   - Professional error formatting with emojis for better readability
 
 - **New Exception Types**:
+
   - `ConnectionError` - Specific guidance for Chrome connection failures
   - `ProfileError` - Clear messages for profile management issues
   - `CLIError` - Command-line errors with fuzzy-matched suggestions
 
 - **Improved Error Handling**:
+
   - `browser_manager.py` - Enhanced error messages with full context and suggestions
   - `connection.py` - Replaced generic errors with specific `ConnectionError` exceptions
   - Pattern-based error detection provides targeted troubleshooting guidance
   - Exponential backoff retry logic with detailed failure reporting
 
 - **Enhanced CLI Interface**:
+
   - **Smart Command Suggestions**: Fuzzy matching for mistyped commands with "Did you mean...?" suggestions
   - **Health Check Command**: Comprehensive `health` command validates entire setup
     - Chrome installation verification
@@ -599,6 +635,7 @@ See migration example in playpi project.
   - **Professional Error Handling**: CLI errors use consistent formatting with helpful guidance
 
 - **Enhanced Onboarding System**:
+
   - **Intelligent Issue Detection**: Auto-detects common authentication and setup problems
     - JavaScript errors that block authentication flows
     - Cookie restrictions and browser permission issues
@@ -630,6 +667,7 @@ See migration example in playpi project.
 #### 📚 Comprehensive Documentation Excellence ✅ MAJOR MILESTONE
 
 - **World-Class API Documentation**:
+
   - Complete `Browser` class documentation (3,000+ chars) with comprehensive usage examples
   - Realistic authentication workflows showing login persistence across script runs
   - Common issues troubleshooting section with macOS permissions and connection problems
@@ -637,6 +675,7 @@ See migration example in playpi project.
   - Multiple profile management examples for work/personal account separation
 
 - **Complete `AsyncBrowser` Documentation**:
+
   - Detailed async patterns documentation (3,800+ chars) with concurrent automation examples
   - Performance considerations and best practices for high-throughput scenarios
   - FastAPI integration example for web scraping services
@@ -644,6 +683,7 @@ See migration example in playpi project.
   - Concurrent profile management for multiple account automation
 
 - **Professional CLI Documentation**:
+
   - Enhanced CLI class with comprehensive usage overview and command examples
   - Detailed `status()` command documentation with troubleshooting output examples
   - Complete `clear_cache()` documentation with safety warnings and use cases
@@ -653,6 +693,7 @@ See migration example in playpi project.
 #### 🎯 Essential Usage Patterns & User Experience
 
 - **"Common Patterns" Section in README**:
+
   - Authentication workflow demonstrating persistent login sessions
   - Production-ready error handling with exponential backoff retry patterns
   - Multi-account profile management with practical email checking example
@@ -661,6 +702,7 @@ See migration example in playpi project.
   - Comprehensive quick reference guide with most common commands and patterns
 
 - **Real-World Integration Examples**:
+
   - Authentication persistence across script runs (first-time setup vs subsequent runs)
   - Robust error handling for production automation with timeout management
   - Multiple account management with profile isolation
@@ -686,7 +728,9 @@ See migration example in playpi project.
 ### Added
 
 #### 🚀 Interactive REPL System ✅ MAJOR MILESTONE
+
 - **Complete REPL Workbench Implementation**:
+
   - Interactive REPL mode accessible via `playwrightauthor repl` command
   - Advanced tab completion for Playwright APIs, CLI commands, and Python keywords
   - Persistent command history across sessions stored in user config directory
@@ -696,6 +740,7 @@ See migration example in playpi project.
   - Professional welcome banner and contextual help system
 
 - **Technical Architecture**:
+
   - Complete `src/playwrightauthor/repl/` module with production-ready code
   - `engine.py`: Core REPL loop with prompt_toolkit integration (217 lines)
   - `completion.py`: Context-aware completion engine for Playwright objects
@@ -703,11 +748,13 @@ See migration example in playpi project.
   - Support for both synchronous and asynchronous browser operations
 
 ### Changed
+
 - **Dependencies**: Added `prompt_toolkit>=3.0.0` for advanced REPL functionality
 - **CLI Interface**: Enhanced with interactive `repl` command for live browser automation
 - **Type Annotations**: Improved forward reference handling in author.py for better compatibility
 
 ### Technical Improvements
+
 - **Code Quality**: All REPL code passes ruff linting and formatting standards
 - **Developer Experience**: Transformed PlaywrightAuthor into interactive development platform
 - **Accessibility**: REPL provides immediate feedback and exploration capabilities for Playwright APIs
@@ -715,22 +762,25 @@ See migration example in playpi project.
 ## [1.0.6] - 2025-08-04
 
 ### Added
+
 - **Enhanced Documentation & User Experience**:
   - Modernized README.md with structured feature sections and emoji-based organization
-  - Updated installation instructions with `pip install playwrightauthor` 
+  - Updated installation instructions with `pip install playwrightauthor`
   - Comprehensive CLI documentation covering all available commands
   - Current package architecture overview with detailed module descriptions
   - Key components section explaining core API and browser management
   - Professional feature presentation showcasing performance and reliability
 
 ### Changed
-- **Documentation Structure**: 
+
+- **Documentation Structure**:
   - Replaced outdated file tree examples with current `src/` layout architecture
   - Streamlined README.md by removing extensive code examples in favor of practical key components
   - Updated PLAN.md and TODO.md with refined priorities for 100% package completion
   - Improved user-facing documentation for better adoption and onboarding
 
 ### Removed
+
 - Detailed internal code examples from README.md (moved focus to practical usage)
 - Outdated package layout documentation
 
@@ -739,16 +789,19 @@ See migration example in playpi project.
 ### Added
 
 #### Phase 4: User Experience & CLI Enhancements ✅ COMPLETED
+
 - **Enhanced CLI Interface**:
   - Complete profile management with `profile` command (list, show, create, delete, clear)
-  - Configuration viewing and management with `config` command  
+  - Configuration viewing and management with `config` command
   - Comprehensive diagnostic checks with `diagnose` command including connection health
   - Version and system information with `version` command
   - Multiple output formats support (Rich tables, JSON)
   - Color-coded status messages and professional formatting
 
 #### Phase 3: Elegance and Performance ✅ COMPLETED
+
 - **Core Architecture Refactoring** (COMPLETED):
+
   - Complete state management system with `state_manager.py` and `BrowserState` TypedDict
   - JSON-based state persistence to user config directory with atomic writes
   - State validation and migration system for version compatibility
@@ -756,10 +809,11 @@ See migration example in playpi project.
   - Environment variable support with `PLAYWRIGHTAUTHOR_*` prefix
   - Configuration validation with proper error handling
   - Browser module reorganization with proper `__all__` exports and typing
-  
+
 - **Performance Optimization** (COMPLETED):
+
   - Lazy loading system for Playwright imports with `lazy_imports.py`
-  - Chrome executable path caching in state manager  
+  - Chrome executable path caching in state manager
   - Lazy browser initialization patterns in context managers
   - Lazy loading for psutil and requests modules
   - Connection health checks with comprehensive CDP diagnostics
@@ -768,6 +822,7 @@ See migration example in playpi project.
   - New `connection.py` module with `ConnectionHealthChecker` class
 
 #### Phase 4: User Experience & CLI Enhancements ✅ MAJOR PROGRESS
+
 - **Enhanced CLI Interface** (MOSTLY COMPLETED):
   - Complete profile management with `profile` command (list, show, create, delete, clear)
   - Configuration viewing and management with `config` command
@@ -777,6 +832,7 @@ See migration example in playpi project.
   - Color-coded status messages and professional formatting
 
 #### Phase 1: Robustness and Error Handling ✅
+
 - **Enhanced Exception System**: Added specialized exception classes (`BrowserInstallationError`, `BrowserLaunchError`, `ProcessKillError`, `NetworkError`, `TimeoutError`)
 - **Retry Mechanisms**: Implemented configurable retry logic for network requests and browser operations
 - **Process Management**: Enhanced process killing with graceful termination → force kill fallback
@@ -787,6 +843,7 @@ See migration example in playpi project.
 - **Comprehensive Utils Tests**: 17 new test cases for paths and logging modules
 
 #### Phase 2: Cross-Platform Compatibility ✅
+
 - **Enhanced Chrome Finder**: Platform-specific Chrome discovery with 20+ locations per platform
   - Windows: 32/64-bit support, registry lookup, user installations
   - Linux: Snap, Flatpak, distribution-specific paths
@@ -825,6 +882,7 @@ See migration example in playpi project.
 ## [1.0.4] - 2025-08-04
 
 ### Added
+
 - Enhanced project documentation with AI assistant integration guides
 - Comprehensive codebase analysis tools (`llms.txt`, `llms_tldr.txt`)
 - Multi-assistant development workflows (CLAUDE.md, GEMINI.md, AGENTS.md)
@@ -832,6 +890,7 @@ See migration example in playpi project.
 ## [1.0.3] - 2025-08-04
 
 ### Added
+
 - Production-ready browser management system
 - Comprehensive test suite with platform-specific testing
 - Enhanced error handling and retry mechanisms
@@ -839,6 +898,7 @@ See migration example in playpi project.
 ## [1.0.2] - 2025-08-04
 
 ### Added
+
 - State management and configuration systems
 - Lazy loading optimizations for improved performance
 - Connection health monitoring and diagnostics
@@ -846,6 +906,7 @@ See migration example in playpi project.
 ## [1.0.1] - 2025-08-04
 
 ### Added
+
 - Complete migration to `src/` project layout
 - Enhanced browser module organization
 - Cross-platform compatibility improvements
@@ -853,6 +914,7 @@ See migration example in playpi project.
 ## [1.0.0] - 2025-08-04
 
 ### Added
+
 - First stable release of PlaywrightAuthor
 - Complete implementation of all planned Phase 1-3 features
 - Production-ready browser automation with authentication

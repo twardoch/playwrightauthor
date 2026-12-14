@@ -9,6 +9,7 @@ This guide helps you diagnose and resolve common issues with PlaywrightAuthor. P
 **Problem**: `pip install playwrightauthor` fails
 
 **Solutions**:
+
 ```bash
 # Update pip first
 python -m pip install --upgrade pip
@@ -26,6 +27,7 @@ pip install git+https://github.com/terragond/playwrightauthor.git
 **Problem**: Import errors after installation
 
 **Solutions**:
+
 ```python
 # Verify installation
 import sys
@@ -47,12 +49,14 @@ print(f"Playwright version: {playwright.__version__}")
 **Problem**: PlaywrightAuthor doesn't work with your Python version
 
 **Check Python version**:
+
 ```bash
 python --version
 # Requires 3.8 or higher
 ```
 
 **Solutions**:
+
 ```bash
 # Install compatible Python version
 pyenv install 3.11
@@ -71,6 +75,7 @@ pip install playwrightauthor
 **Problem**: Chrome for Testing download fails
 
 **Debugging**:
+
 ```python
 from playwrightauthor.browser.installer import ChromeInstaller
 import logging
@@ -90,6 +95,7 @@ except Exception as e:
 ```
 
 **Solutions**:
+
 ```bash
 # Manual Chrome installation
 # Download from: https://googlechromelabs.github.io/chrome-for-testing/
@@ -101,6 +107,7 @@ export PLAYWRIGHTAUTHOR_CHROME_PATH="/path/to/your/chrome"
 **Problem**: Permission errors during download
 
 **Solutions**:
+
 ```bash
 # Linux/macOS: Fix permissions
 chmod 755 ~/.cache/playwrightauthor/
@@ -115,6 +122,7 @@ export PLAYWRIGHTAUTHOR_INSTALL_DIR="C:/Users/%USERNAME%/AppData/Local/Playwrigh
 **Problem**: Downloads fail behind corporate firewall
 
 **Solutions**:
+
 ```bash
 # Set proxy environment variables
 export HTTP_PROXY=http://proxy.company.com:8080
@@ -130,6 +138,7 @@ os.environ['HTTPS_PROXY'] = 'http://proxy.company.com:8080'
 **Problem**: SSL certificate errors
 
 **Solutions**:
+
 ```python
 from playwrightauthor import BrowserConfig
 
@@ -146,6 +155,7 @@ config = BrowserConfig(
 **Problem**: "Port 9222 already in use"
 
 **Debugging**:
+
 ```python
 from playwrightauthor.browser.process import get_chrome_processes
 
@@ -156,6 +166,7 @@ for proc in processes:
 ```
 
 **Solutions**:
+
 ```python
 from playwrightauthor import Browser, BrowserConfig
 
@@ -175,6 +186,7 @@ kill_chrome_instances()
 **Problem**: Chrome won't start due to security restrictions
 
 **Linux solutions**:
+
 ```bash
 # Add Chrome to PATH
 export PATH="/opt/google/chrome:$PATH"
@@ -194,6 +206,7 @@ config = BrowserConfig(
 **Problem**: SELinux or AppArmor blocking Chrome
 
 **Solutions**:
+
 ```bash
 # Check SELinux status
 sestatus
@@ -210,6 +223,7 @@ sudo aa-complain /usr/bin/chromium-browser
 **Problem**: Chrome fails in Docker containers
 
 **Solutions**:
+
 ```dockerfile
 # Dockerfile additions
 RUN apt-get update && apt-get install -y \
@@ -249,6 +263,7 @@ config = BrowserConfig(
 **Problem**: "Failed to connect to Chrome"
 
 **Debugging**:
+
 ```python
 import requests
 
@@ -262,6 +277,7 @@ except Exception as e:
 ```
 
 **Solutions**:
+
 ```python
 from playwrightauthor import Browser, BrowserConfig
 import time
@@ -289,6 +305,7 @@ def connect_with_retry():
 **Problem**: Chrome processes not terminating
 
 **Debugging**:
+
 ```python
 from playwrightauthor.browser.process import ChromeProcessManager
 import psutil
@@ -305,6 +322,7 @@ for proc in processes:
 ```
 
 **Solutions**:
+
 ```python
 from playwrightauthor.browser.process import force_kill_chrome
 
@@ -323,6 +341,7 @@ manager.shutdown_all_chrome(graceful=True, timeout=10)
 **Problem**: Authentication doesn't persist between runs
 
 **Debugging**:
+
 ```python
 from pathlib import Path
 
@@ -337,6 +356,7 @@ if profile_dir.exists():
 ```
 
 **Solutions**:
+
 ```python
 # Ensure profile directory is writable
 import os
@@ -364,6 +384,7 @@ with Browser(config=config) as browser:
 **Problem**: Cookies not being saved or loaded
 
 **Debugging**:
+
 ```python
 from playwrightauthor import Browser
 
@@ -382,6 +403,7 @@ with Browser() as browser:
 ```
 
 **Solutions**:
+
 ```python
 # Manual cookie management
 with Browser() as browser:
@@ -406,6 +428,7 @@ with Browser() as browser:
 **Problem**: Browser operations are slow
 
 **Debugging**:
+
 ```python
 import time
 from playwrightauthor import Browser
@@ -421,6 +444,7 @@ with Browser() as browser:
 ```
 
 **Solutions**:
+
 ```python
 # Optimize browser configuration
 config = BrowserConfig(
@@ -451,6 +475,7 @@ with Browser(config=config) as browser:
 **Problem**: High memory usage
 
 **Debugging**:
+
 ```python
 import psutil
 import os
@@ -473,6 +498,7 @@ with Browser() as browser:
 ```
 
 **Solutions**:
+
 ```python
 # Proper resource cleanup
 with Browser() as browser:
@@ -498,6 +524,7 @@ with Browser() as browser:
 ### Common Error Messages
 
 **"TimeoutError: waiting for selector"**
+
 ```python
 # Increase timeout
 page.wait_for_selector("#element", timeout=60000)
@@ -512,6 +539,7 @@ if page.query_selector("#element"):
 ```
 
 **"Browser has been closed"**
+
 ```python
 # Check browser state
 if browser.is_connected():
@@ -519,6 +547,7 @@ if browser.is_connected():
 ```
 
 **"Connection refused"**
+
 ```python
 # Verify Chrome is running
 from playwrightauthor.browser.process import is_chrome_debug_running
@@ -530,6 +559,7 @@ if not is_chrome_debug_running():
 ### Debug Logging
 
 Enable logging:
+
 ```python
 import logging
 from playwrightauthor import Browser
@@ -584,6 +614,7 @@ with Browser(config=config) as browser:
 **Problem**: Chrome fails to start
 
 **Solutions**:
+
 ```python
 # Use Windows Chrome path
 config = BrowserConfig(
@@ -601,6 +632,7 @@ if os.name == 'nt':
 **Problem**: Permission denied
 
 **Solutions**:
+
 ```bash
 # Grant Chrome permissions
 xattr -d com.apple.quarantine /Applications/Google\ Chrome.app
@@ -614,6 +646,7 @@ brew install --cask google-chrome
 **Problem**: Missing dependencies
 
 **Solutions**:
+
 ```bash
 # Install required packages
 sudo apt-get update && sudo apt-get install -y \
@@ -663,10 +696,11 @@ with Browser(config=config) as browser:
 ### Creating Bug Reports
 
 Include this information:
+
 1. **System**: OS, Python version, PlaywrightAuthor version, Chrome version
-2. **Configuration**: Browser config, environment variables, arguments
-3. **Error**: Complete message, stack trace, debug logs
-4. **Behavior**: Expected vs actual results, workarounds
+1. **Configuration**: Browser config, environment variables, arguments
+1. **Error**: Complete message, stack trace, debug logs
+1. **Behavior**: Expected vs actual results, workarounds
 
 ```python
 # Diagnostic script for bug reports

@@ -1,15 +1,13 @@
 name: Build Documentation to docs/
-
 on:
   push:
-    branches: [ main ]
+    branches: [main]
     paths:
       - 'src_docs/**'
   pull_request:
-    branches: [ main ]
+    branches: [main]
     paths:
       - 'src_docs/**'
-
 jobs:
   build-docs:
     runs-on: ubuntu-latest
@@ -19,29 +17,24 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
-
       - name: Setup Python
         uses: actions/setup-python@v4
         with:
           python-version: '3.11'
-
       - name: Install uv
         uses: astral-sh/setup-uv@v2
         with:
           version: "latest"
-
       - name: Install dependencies
         run: |
           uv venv
           source .venv/bin/activate
           uv pip install mkdocs mkdocs-material mkdocstrings[python]
-
       - name: Build documentation
         run: |
           source .venv/bin/activate
           cd src_docs
           mkdocs build --verbose --clean
-
       - name: Check for changes
         id: verify-changed-files
         run: |
@@ -50,7 +43,6 @@ jobs:
           else
             echo "changed=false" >> $GITHUB_OUTPUT
           fi
-
       - name: Commit documentation changes
         if: steps.verify-changed-files.outputs.changed == 'true' && github.event_name == 'push'
         run: |
@@ -62,7 +54,6 @@ jobs:
           🤖 Generated with [Claude Code](https://claude.ai/code)
 
           Co-Authored-By: Claude <noreply@anthropic.com>" || exit 0
-
       - name: Push changes
         if: steps.verify-changed-files.outputs.changed == 'true' && github.event_name == 'push'
         uses: ad-m/github-push-action@master

@@ -1,20 +1,16 @@
 # this_file: docs/_config.yml
-
 title: PlaywrightAuthor
 description: Persistent authenticated Chrome for Testing profiles for Python Playwright.
 theme: just-the-docs
 color_scheme: dark
 search_enabled: true
 heading_anchors: true
-
 url: "https://twardoch.github.io"
 baseurl: "/playwrightauthor"
-
 aux_links:
   "PlaywrightAuthor on GitHub":
     - "https://github.com/twardoch/playwrightauthor"
 aux_links_new_tab: true
-
 callouts:
   note:
     title: Note
@@ -25,5 +21,4 @@ callouts:
   danger:
     title: Danger
     color: red
-
 footer_content: "PlaywrightAuthor documentation."

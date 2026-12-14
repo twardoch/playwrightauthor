@@ -2,11 +2,9 @@ site_name: PlaywrightAuthor Documentation
 site_description: Convenience package for Microsoft Playwright that handles browser automation setup
 site_author: Terragon Labs
 site_url: https://terragond.github.io/playwrightauthor/
-
 repo_name: terragond/playwrightauthor
 repo_url: https://github.com/terragond/playwrightauthor
 edit_uri: edit/main/src_docs/md/
-
 theme:
   name: material
   palette:
@@ -30,7 +28,6 @@ theme:
     - search.suggest
     - content.code.copy
     - content.code.annotate
-
 markdown_extensions:
   - pymdownx.highlight:
       anchor_linenums: true
@@ -45,17 +42,14 @@ markdown_extensions:
   - pymdownx.mark
   - attr_list
   - md_in_html
-
 plugins:
   - search
   - mkdocstrings:
       handlers:
         python:
           paths: [../src]
-
 docs_dir: md
 site_dir: ../docs
-
 nav:
   - Home: index.md
   - Getting Started: getting-started.md
@@ -67,7 +61,6 @@ nav:
   - Troubleshooting: troubleshooting.md
   - API Reference: api-reference.md
   - Contributing: contributing.md
-
 extra:
   social:
     - icon: fontawesome/brands/github

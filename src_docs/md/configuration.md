@@ -108,36 +108,36 @@ config = BrowserConfig(
 
 ### Core Settings
 
-| Variable | Type | Default | Description |
-|----------|------|---------|-------------|
-| `PLAYWRIGHTAUTHOR_HEADLESS` | bool | `True` | Show/hide browser window |
-| `PLAYWRIGHTAUTHOR_TIMEOUT` | int | `30000` | Timeout in milliseconds |
-| `PLAYWRIGHTAUTHOR_USER_DATA_DIR` | str | `~/.cache/playwrightauthor/profile` | Profile storage path |
-| `PLAYWRIGHTAUTHOR_DEBUG_PORT` | int | `9222` | Chrome debugging port |
+| Variable                         | Type | Default                             | Description              |
+| -------------------------------- | ---- | ----------------------------------- | ------------------------ |
+| `PLAYWRIGHTAUTHOR_HEADLESS`      | bool | `True`                              | Show/hide browser window |
+| `PLAYWRIGHTAUTHOR_TIMEOUT`       | int  | `30000`                             | Timeout in milliseconds  |
+| `PLAYWRIGHTAUTHOR_USER_DATA_DIR` | str  | `~/.cache/playwrightauthor/profile` | Profile storage path     |
+| `PLAYWRIGHTAUTHOR_DEBUG_PORT`    | int  | `9222`                              | Chrome debugging port    |
 
 ### Chrome Settings
 
-| Variable | Type | Default | Description |
-|----------|------|---------|-------------|
-| `PLAYWRIGHTAUTHOR_CHROME_PATH` | str | `auto` | Chrome executable path |
-| `PLAYWRIGHTAUTHOR_CHROME_ARGS` | str | `""` | Comma-separated flags |
-| `PLAYWRIGHTAUTHOR_INSTALL_DIR` | str | `~/.cache/playwrightauthor/chrome` | Chrome install path |
+| Variable                       | Type | Default                            | Description            |
+| ------------------------------ | ---- | ---------------------------------- | ---------------------- |
+| `PLAYWRIGHTAUTHOR_CHROME_PATH` | str  | `auto`                             | Chrome executable path |
+| `PLAYWRIGHTAUTHOR_CHROME_ARGS` | str  | `""`                               | Comma-separated flags  |
+| `PLAYWRIGHTAUTHOR_INSTALL_DIR` | str  | `~/.cache/playwrightauthor/chrome` | Chrome install path    |
 
 ### Logging Settings
 
-| Variable | Type | Default | Description |
-|----------|------|---------|-------------|
-| `PLAYWRIGHTAUTHOR_LOG_LEVEL` | str | `INFO` | Log level (DEBUG, INFO, WARNING, ERROR) |
-| `PLAYWRIGHTAUTHOR_LOG_FILE` | str | `None` | Log file path (stdout if unset) |
-| `PLAYWRIGHTAUTHOR_VERBOSE` | bool | `False` | Enable detailed logging |
+| Variable                     | Type | Default | Description                             |
+| ---------------------------- | ---- | ------- | --------------------------------------- |
+| `PLAYWRIGHTAUTHOR_LOG_LEVEL` | str  | `INFO`  | Log level (DEBUG, INFO, WARNING, ERROR) |
+| `PLAYWRIGHTAUTHOR_LOG_FILE`  | str  | `None`  | Log file path (stdout if unset)         |
+| `PLAYWRIGHTAUTHOR_VERBOSE`   | bool | `False` | Enable detailed logging                 |
 
 ### Network Settings
 
-| Variable | Type | Default | Description |
-|----------|------|---------|-------------|
-| `HTTP_PROXY` | str | `None` | HTTP proxy address |
-| `HTTPS_PROXY` | str | `None` | HTTPS proxy address |
-| `NO_PROXY` | str | `None` | Proxy bypass list |
+| Variable      | Type | Default | Description         |
+| ------------- | ---- | ------- | ------------------- |
+| `HTTP_PROXY`  | str  | `None`  | HTTP proxy address  |
+| `HTTPS_PROXY` | str  | `None`  | HTTPS proxy address |
+| `NO_PROXY`    | str  | `None`  | Proxy bypass list   |
 
 ## Configuration Examples
 

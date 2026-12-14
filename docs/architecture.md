@@ -12,28 +12,28 @@ PlaywrightAuthor is intentionally small. It wraps Playwright setup around a pers
 ## Main Flow
 
 1. Resolve configuration from defaults, config files, and environment.
-2. Resolve the requested profile.
-3. Resolve the profile's stable debug port.
-4. Find Chrome for Testing.
-5. Install Chrome for Testing with `@puppeteer/browsers` if needed.
-6. Launch Chrome with `--remote-debugging-port` and the profile user data directory.
-7. Start Playwright.
-8. Connect Playwright to the running browser over CDP.
-9. Return a normal Playwright `Browser`.
+1. Resolve the requested profile.
+1. Resolve the profile's stable debug port.
+1. Find Chrome for Testing.
+1. Install Chrome for Testing with `@puppeteer/browsers` if needed.
+1. Launch Chrome with `--remote-debugging-port` and the profile user data directory.
+1. Start Playwright.
+1. Connect Playwright to the running browser over CDP.
+1. Return a normal Playwright `Browser`.
 
 ## Key Modules
 
-| Module | Role |
-| --- | --- |
-| `author.py` | `Browser` and `AsyncBrowser` context managers |
-| `browser_manager.py` | Ensures a browser profile is running |
-| `browser/finder.py` | Locates Chrome for Testing, including Puppeteer cache paths |
-| `browser/installer.py` | Installs Chrome through `npx @puppeteer/browsers` |
-| `browser/launcher.py` | Starts Chrome with CDP and profile arguments |
-| `state_manager.py` | Stores profile metadata and stable debug ports |
-| `dialognano.py` | Native/tkinter/terminal dialog helper |
-| `connection.py` | CDP health and retry connection helpers |
-| `engines/chrome.py` | Chrome engine adapter |
+| Module                 | Role                                                        |
+| ---------------------- | ----------------------------------------------------------- |
+| `author.py`            | `Browser` and `AsyncBrowser` context managers               |
+| `browser_manager.py`   | Ensures a browser profile is running                        |
+| `browser/finder.py`    | Locates Chrome for Testing, including Puppeteer cache paths |
+| `browser/installer.py` | Installs Chrome through `npx @puppeteer/browsers`           |
+| `browser/launcher.py`  | Starts Chrome with CDP and profile arguments                |
+| `state_manager.py`     | Stores profile metadata and stable debug ports              |
+| `dialognano.py`        | Native/tkinter/terminal dialog helper                       |
+| `connection.py`        | CDP health and retry connection helpers                     |
+| `engines/chrome.py`    | Chrome engine adapter                                       |
 
 ## State
 

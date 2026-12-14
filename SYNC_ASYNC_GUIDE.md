@@ -7,27 +7,28 @@ PlaywrightAuthor provides both synchronous and asynchronous APIs for browser aut
 ## Core Principles
 
 1. **Match the I/O model**: If a function performs I/O (network, file, browser), provide async versions
-2. **Keep it simple**: If a function is pure computation, prefer sync-only
-3. **Playwright alignment**: Follow Playwright's own sync/async distinction
-4. **Explicit is better**: Never use sync wrappers around async code (creates hidden event loops)
+1. **Keep it simple**: If a function is pure computation, prefer sync-only
+1. **Playwright alignment**: Follow Playwright's own sync/async distinction
+1. **Explicit is better**: Never use sync wrappers around async code (creates hidden event loops)
 
 ## Decision Matrix
 
 Use this matrix to determine which API(s) to provide for new utilities:
 
-| Characteristic | Sync Only | Async Only | Both APIs |
-|---------------|-----------|------------|-----------|
-| **I/O operations** | ❌ No | ✅ Yes | ✅ Yes if used in both contexts |
-| **Pure computation** | ✅ Yes | ❌ No | ❌ No |
+| Characteristic                  | Sync Only          | Async Only   | Both APIs                           |
+| ------------------------------- | ------------------ | ------------ | ----------------------------------- |
+| **I/O operations**              | ❌ No              | ✅ Yes       | ✅ Yes if used in both contexts     |
+| **Pure computation**            | ✅ Yes             | ❌ No        | ❌ No                               |
 | **Playwright page interaction** | Depends on context | ✅ Preferred | ✅ If supporting both Browser types |
-| **State management** | ✅ Yes | ❌ No | ❌ No |
-| **Configuration** | ✅ Yes | ❌ No | ❌ No |
+| **State management**            | ✅ Yes             | ❌ No        | ❌ No                               |
+| **Configuration**               | ✅ Yes             | ❌ No        | ❌ No                               |
 
 ## Current Utility Classification
 
 ### Sync-Only Utilities
 
 #### AdaptiveTimingController (`helpers/timing.py`)
+
 **Why sync-only:** Pure state tracking dataclass with no I/O operations.
 
 ```python
@@ -41,6 +42,7 @@ wait, timeout = timing.get_timings()
 **Risk of async version:** None needed - would add complexity without benefit.
 
 #### html_to_markdown (`utils/html.py`)
+
 **Why sync-only:** Pure string processing using html2text library (sync-only).
 
 ```python
@@ -53,6 +55,7 @@ markdown = html_to_markdown(html)  # Pure function, no I/O
 **Risk of async version:** html2text library is synchronous, async wrapper would be misleading.
 
 #### scroll_page_incremental (`helpers/interaction.py`)
+
 **Why sync-only:** Uses Playwright's sync `Page.evaluate()` method.
 
 ```python
@@ -70,6 +73,7 @@ with Browser() as browser:
 ### Async-Only Utilities (Phase 3)
 
 #### with_timeout, with_retries (`utils/timeout.py` - not yet migrated)
+
 **Why async-only:** Built on top of asyncio primitives (asyncio.wait_for, asyncio.sleep).
 
 ```python
@@ -93,6 +97,7 @@ result = await with_retries(
 **Risk of sync version:** Would require separate event loop - not recommended.
 
 #### BrowserPool (`pool.py` - not yet migrated)
+
 **Why async-only:** Manages async browser connections using AsyncBrowser.
 
 ```python
@@ -113,9 +118,11 @@ await pool.close()
 ### Dual API Utilities
 
 #### extract_with_fallbacks (`helpers/extraction.py`)
+
 **Why both:** Used in both sync (Browser) and async (AsyncBrowser) contexts.
 
 **Sync version:**
+
 ```python
 from playwrightauthor import Browser
 from playwrightauthor.helpers.extraction import extract_with_fallbacks
@@ -132,6 +139,7 @@ with Browser() as browser:
 ```
 
 **Async version:**
+
 ```python
 from playwrightauthor import AsyncBrowser
 from playwrightauthor.helpers.extraction import async_extract_with_fallbacks
@@ -148,6 +156,7 @@ async with AsyncBrowser() as browser:
 ```
 
 **Implementation pattern:**
+
 ```python
 from playwright.sync_api import Page as SyncPage
 from playwright.async_api import Page as AsyncPage
@@ -180,12 +189,14 @@ async def async_extract_with_fallbacks(page: AsyncPage, ...) -> str | None:
 ## When to Choose Sync vs Async
 
 ### Choose Sync API When:
+
 - Running simple automation scripts
 - Working in non-async environments (Jupyter notebooks, simple CLI tools)
 - Performance is not critical (single browser instance)
 - Easier debugging and simpler code is priority
 
 ### Choose Async API When:
+
 - Running concurrent browser operations
 - Need connection pooling (BrowserPool)
 - Integrating with async frameworks (aiohttp, FastAPI, asyncio-based systems)
@@ -195,6 +206,7 @@ async def async_extract_with_fallbacks(page: AsyncPage, ...) -> str | None:
 ## Migration Patterns
 
 ### From Sync to Async
+
 ```python
 # Sync (old)
 from playwrightauthor import Browser
@@ -214,7 +226,9 @@ async with AsyncBrowser() as browser:
 ```
 
 ### From Async to Sync (Not Recommended)
+
 **Anti-pattern:**
+
 ```python
 import asyncio
 
@@ -228,6 +242,7 @@ def sync_wrapper(async_func):
 ## Common Pitfalls
 
 ### ❌ Don't: Mix sync/async in the same function
+
 ```python
 def bad_function(page):
     """Ambiguous - which Page type?"""
@@ -237,6 +252,7 @@ def bad_function(page):
 ```
 
 ### ✅ Do: Use explicit type hints
+
 ```python
 from playwright.sync_api import Page as SyncPage
 
@@ -254,6 +270,7 @@ async def good_async_function(page: AsyncPage) -> str:
 ```
 
 ### ❌ Don't: Use asyncio.run() in library code
+
 ```python
 def bad_sync_wrapper(page: AsyncPage):
     """Hidden event loop - breaks in async contexts!"""
@@ -261,6 +278,7 @@ def bad_sync_wrapper(page: AsyncPage):
 ```
 
 ### ✅ Do: Provide separate implementations
+
 ```python
 # sync_version.py
 def extract_content(page: SyncPage) -> str:
@@ -274,6 +292,7 @@ async def async_extract_content(page: AsyncPage) -> str:
 ## Testing Strategy
 
 ### Sync Utilities
+
 ```python
 from playwrightauthor.helpers.timing import AdaptiveTimingController
 
@@ -289,6 +308,7 @@ def test_adaptive_timing_speeds_up_on_success():
 ```
 
 ### Async Utilities
+
 ```python
 import pytest
 from playwrightauthor.utils.timeout import with_timeout
@@ -304,6 +324,7 @@ async def test_with_timeout_raises_on_timeout():
 ```
 
 ### Dual API Utilities
+
 ```python
 from playwrightauthor import Browser
 from playwrightauthor.helpers.extraction import extract_with_fallbacks
@@ -345,16 +366,19 @@ async def test_async_extract_with_fallbacks():
 ### When Adding New Utilities
 
 1. **Start with the simplest approach**:
+
    - Pure computation → Sync only
    - I/O operations → Async only
    - Playwright interaction → Match Playwright's API
 
-2. **Only add dual APIs if**:
+1. **Only add dual APIs if**:
+
    - Utility is commonly used in both contexts
    - Implementation is straightforward (no complex logic differences)
    - Maintenance burden is acceptable
 
-3. **Document the decision**:
+1. **Document the decision**:
+
    - Add rationale to docstring
    - Update this guide with new examples
    - Include usage examples for chosen API(s)
@@ -364,9 +388,9 @@ async def test_async_extract_with_fallbacks():
 If we need to deprecate sync versions in favor of async:
 
 1. Add deprecation warnings (Python's `warnings.warn()`)
-2. Provide migration guide with examples
-3. Keep sync version for 2 major releases
-4. Remove in major version bump with breaking changes note
+1. Provide migration guide with examples
+1. Keep sync version for 2 major releases
+1. Remove in major version bump with breaking changes note
 
 ## Resources
 
@@ -374,7 +398,7 @@ If we need to deprecate sync versions in favor of async:
 - [Python asyncio Documentation](https://docs.python.org/3/library/asyncio.html)
 - [PEP 492 - Coroutines with async/await](https://peps.python.org/pep-0492/)
 
----
+______________________________________________________________________
 
 **Last Updated:** 2025-10-03
 **Status:** Living document - update as new utilities are added

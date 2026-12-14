@@ -4,7 +4,7 @@
 
 Verified tasks moved to CHANGELOG.md. Additional matrix coverage is recorded in PLAN.md.
 
----
+______________________________________________________________________
 
 # TODO
 
@@ -25,6 +25,6 @@ Verified tasks moved to CHANGELOG.md. Additional matrix coverage is recorded in 
 
 ## Future Work
 
-- [ ] use `uvx gitnextver` to commit+push+tag 
+- [ ] use `uvx gitnextver` to commit+push+tag
 - [ ] Pre-commit hooks with `ruff`, `mypy`, `bandit` security scanning
 - [ ] Automated semantic versioning based on git tags (already using hatch-vcs)

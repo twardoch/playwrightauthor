@@ -7,9 +7,9 @@ PlaywrightAuthor handles authentication through persistent browser profiles and 
 PlaywrightAuthor stores login sessions in Chrome user profiles:
 
 1. **Profile Persistence**: Login data saves to a Chrome user profile
-2. **Session Reuse**: Later runs use the existing session
-3. **Guided Setup**: Interactive help for first-time authentication
-4. **Cross-Site Support**: Works with any site that uses persistent cookies
+1. **Session Reuse**: Later runs use the existing session
+1. **Guided Setup**: Interactive help for first-time authentication
+1. **Cross-Site Support**: Works with any site that uses persistent cookies
 
 ## Basic Authentication Setup
 
@@ -423,6 +423,7 @@ class CredentialManager:
 ### Common Issues
 
 1. **Session Expired**:
+
 ```python
 try:
     page.goto("https://secure-site.com/protected")
@@ -434,6 +435,7 @@ except Exception as e:
 ```
 
 2. **Profile Corrupted**:
+
 ```python
 from playwrightauthor.auth import ProfileRepair
 
@@ -444,6 +446,7 @@ if repair.is_profile_corrupted(profile_path):
 ```
 
 3. **Cookie Problems**:
+
 ```python
 # Clear cookies for specific site
 page.context.clear_cookies(url="https://problematic-site.com")

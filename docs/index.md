@@ -16,8 +16,8 @@ When you visit Gmail or GitHub in your personal Chrome, you stay signed in becau
 PlaywrightAuthor bridges that gap. It:
 
 1. Installs **Chrome for Testing** — a special Chrome build made for automation, kept separate from your everyday Chrome so it never interferes.
-2. Stores browser sessions in **named profiles** (e.g. `google-primary`, `work`, `research`) so each can hold different sign-ins at the same time.
-3. Returns a **standard Playwright `Browser`** object, so any existing Playwright code works without changes.
+1. Stores browser sessions in **named profiles** (e.g. `google-primary`, `work`, `research`) so each can hold different sign-ins at the same time.
+1. Returns a **standard Playwright `Browser`** object, so any existing Playwright code works without changes.
 
 ## Five-minute quick start
 
@@ -58,14 +58,14 @@ That's it. The script runs headlessly with your cookies already in place.
 
 ## Documentation map
 
-| Guide | What it covers |
-|---|---|
-| [Installation](installation.md) | Installing Python package, Chrome, and verifying everything works |
-| [Profiles](profiles.md) | Creating multiple sign-in profiles, running them in parallel |
-| [Python API](python-api.md) | `Browser`, `AsyncBrowser`, helper methods, full examples |
-| [CLI](cli.md) | All command-line commands with examples |
-| [Architecture](architecture.md) | How Chrome, profiles, state, and connections fit together |
-| [Troubleshooting](troubleshooting.md) | Port conflicts, stuck profiles, permission errors, and more |
+| Guide                                 | What it covers                                                    |
+| ------------------------------------- | ----------------------------------------------------------------- |
+| [Installation](installation.md)       | Installing Python package, Chrome, and verifying everything works |
+| [Profiles](profiles.md)               | Creating multiple sign-in profiles, running them in parallel      |
+| [Python API](python-api.md)           | `Browser`, `AsyncBrowser`, helper methods, full examples          |
+| [CLI](cli.md)                         | All command-line commands with examples                           |
+| [Architecture](architecture.md)       | How Chrome, profiles, state, and connections fit together         |
+| [Troubleshooting](troubleshooting.md) | Port conflicts, stuck profiles, permission errors, and more       |
 
 ## Minimal working example
 

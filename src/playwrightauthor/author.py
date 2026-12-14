@@ -29,6 +29,7 @@ def profile_browser_running(state_manager, profile: str, base_port: int) -> bool
     port = state_manager.get_profile_debug_port(profile, base_port)
     return get_chrome_process(port) is not None
 
+
 if TYPE_CHECKING:
     from playwright.async_api import Browser as AsyncPlaywrightBrowser
     from playwright.async_api import Playwright as AsyncPlaywright

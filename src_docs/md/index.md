@@ -25,30 +25,39 @@ with Browser() as browser:
 ## Documentation Chapters
 
 ### 1. [Getting Started](getting-started.md)
+
 Installation, prerequisites, and your first script.
 
 ### 2. [Basic Usage](basic-usage.md)
+
 Context managers and essential patterns.
 
 ### 3. [Configuration](configuration.md)
+
 Settings and environment variables.
 
 ### 4. [Browser Management](browser-management.md)
+
 Chrome installation and process handling.
 
 ### 5. [Authentication](authentication.md)
+
 User profiles and session persistence.
 
 ### 6. [Advanced Features](advanced-features.md)
+
 Async operations and performance tuning.
 
 ### 7. [Troubleshooting](troubleshooting.md)
+
 Common issues and fixes.
 
 ### 8. [API Reference](api-reference.md)
+
 Complete API documentation.
 
 ### 9. [Contributing](contributing.md)
+
 Development setup and contribution guidelines.
 
 ## Quick Navigation

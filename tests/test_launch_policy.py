@@ -152,9 +152,7 @@ def test_cli_run_when_browser_already_running_then_no_dialog():
             return_value=("chrome", "profile"),
         ),
         patch("playwrightauthor.__main__.notify_interactive_task") as notify,
-        patch(
-            "playwrightauthor.__main__.get_chrome_process", return_value=MagicMock()
-        ),
+        patch("playwrightauthor.__main__.get_chrome_process", return_value=MagicMock()),
     ):
         state.return_value.get_profile_debug_port.return_value = 9229
         Cli().run(profile="policy")
@@ -168,12 +166,16 @@ def test_visible_session_notifies_only_when_browser_not_running(wrapper, running
     instance.config = PlaywrightAuthorConfig()
     instance.config.browser.headless = False
     with (
-        patch("playwrightauthor.author.notify_interactive_task", return_value=True) as notify,
+        patch(
+            "playwrightauthor.author.notify_interactive_task", return_value=True
+        ) as notify,
         patch(
             "playwrightauthor.author.get_chrome_process",
             return_value=MagicMock() if running else None,
         ),
-        patch.object(instance.state_manager, "get_profile_debug_port", return_value=9333),
+        patch.object(
+            instance.state_manager, "get_profile_debug_port", return_value=9333
+        ),
     ):
         instance._notify_interactive_task()
     assert notify.call_count == (0 if running else 1), (

@@ -14,6 +14,7 @@ PlaywrightAuthor welcomes contributions. This guide covers setup, development wo
 ### Initial Setup
 
 1. **Fork and Clone**:
+
 ```bash
 # Fork the repository on GitHub first
 git clone https://github.com/yourusername/playwrightauthor.git
@@ -21,6 +22,7 @@ cd playwrightauthor
 ```
 
 2. **Set up Development Environment**:
+
 ```bash
 # Install uv if not already installed
 curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -35,6 +37,7 @@ pre-commit install
 ```
 
 3. **Verify Installation**:
+
 ```bash
 # Run tests to ensure everything works
 python -m pytest
@@ -50,6 +53,7 @@ python -c "from playwrightauthor import Browser; print('Installation successful!
 ### Development Workflow
 
 1. **Create Feature Branch**:
+
 ```bash
 git checkout -b feature/your-feature-name
 # or
@@ -58,7 +62,8 @@ git checkout -b fix/issue-description
 
 2. **Make Changes**: Follow coding standards below
 
-3. **Run Quality Checks**:
+1. **Run Quality Checks**:
+
 ```bash
 # Format and lint code
 fd -e py -x uvx autoflake -i {}
@@ -74,6 +79,7 @@ python -m pytest -v
 ```
 
 4. **Commit Changes**:
+
 ```bash
 git add .
 git commit -m "feat: add new feature description"
@@ -81,6 +87,7 @@ git commit -m "feat: add new feature description"
 ```
 
 5. **Push and Create PR**:
+
 ```bash
 git push origin feature/your-feature-name
 # Create pull request on GitHub
@@ -91,12 +98,14 @@ git push origin feature/your-feature-name
 ### Code Style
 
 **Python Standards**:
+
 - **PEP 8**: Formatting and naming conventions
 - **PEP 20**: Keep code simple and explicit
 - **PEP 257**: Clear, imperative docstrings
 - **Type hints**: Use modern type hints (list, dict, | for unions)
 
 **File Structure**:
+
 - Every file must include a `this_file:` comment with relative path
 - Use consistent imports and module organization
 - Follow existing patterns in the codebase
@@ -166,6 +175,7 @@ class ExampleClass:
 ### Documentation Standards
 
 **Docstring Format**:
+
 ```python
 def function_name(param1: str, param2: int = 10) -> bool:
     """
@@ -189,6 +199,7 @@ def function_name(param1: str, param2: int = 10) -> bool:
 ```
 
 **Code Comments**:
+
 ```python
 # Use comments to explain WHY, not WHAT
 # Good: Retry connection to handle temporary network issues
@@ -229,6 +240,7 @@ tests/
 ### Writing Tests
 
 **Unit Test Example**:
+
 ```python
 # tests/unit/test_config.py
 # this_file: tests/unit/test_config.py
@@ -291,6 +303,7 @@ class TestBrowserConfig:
 ```
 
 **Integration Test Example**:
+
 ```python
 # tests/integration/test_browser_manager.py
 # this_file: tests/integration/test_browser_manager.py
@@ -474,12 +487,14 @@ mkdocs gh-deploy
 ### Documentation Guidelines
 
 **Writing Style**:
+
 - Use clear, concise language
 - Include practical examples
 - Provide both simple and advanced usage patterns
 - Cross-reference related topics
 
 **Code Examples**:
+
 ```python
 # ✅ Good: Complete, runnable example
 from playwrightauthor import Browser
@@ -496,7 +511,8 @@ page.goto("example.com")
 ```
 
 **Section Structure**:
-```markdown
+
+````markdown
 # Main Topic
 
 Brief introduction explaining what this covers.
@@ -521,13 +537,14 @@ Detailed explanation of the example.
 
 - Link to [Related Topic](related.md)
 - Check [Advanced Guide](advanced.md) for more
-```
+````
 
 ## Pull Request Process
 
 ### Before Submitting
 
 **Checklist**:
+
 - [ ] Code follows style guidelines
 - [ ] Tests pass (`python -m pytest`)
 - [ ] Type checking passes (`python -m mypy src/`)
@@ -595,16 +612,18 @@ Include screenshots for UI changes.
 ### Code Review Process
 
 **For Contributors**:
+
 1. Address all feedback promptly
-2. Keep discussions focused on the code
-3. Be open to suggestions and improvements
-4. Update PR based on review comments
+1. Keep discussions focused on the code
+1. Be open to suggestions and improvements
+1. Update PR based on review comments
 
 **For Reviewers**:
+
 1. Focus on code quality, not personal preferences
-2. Provide constructive feedback with examples
-3. Acknowledge good practices and improvements
-4. Test changes locally when possible
+1. Provide constructive feedback with examples
+1. Acknowledge good practices and improvements
+1. Test changes locally when possible
 
 ## Release Process
 
@@ -621,12 +640,14 @@ PlaywrightAuthor uses semantic versioning (SemVer):
 **For Maintainers**:
 
 1. **Update Version**:
+
 ```bash
 # Update version in pyproject.toml
 # Update CHANGELOG.md with release notes
 ```
 
 2. **Create Release**:
+
 ```bash
 git tag v1.2.3
 git push origin v1.2.3
@@ -657,6 +678,7 @@ git push origin v1.2.3
 ### Reporting Issues
 
 **Bug Reports**:
+
 ```markdown
 ## Description
 Clear description of the bug.
@@ -677,6 +699,7 @@ Any other relevant information.
 ```
 
 **Feature Requests**:
+
 ```markdown
 ## Feature Description
 Clear description of the proposed feature.
@@ -757,10 +780,11 @@ tox  # If tox.ini is configured
 **DO NOT** open public issues for security vulnerabilities.
 
 Instead:
+
 1. Email security@terragonlabs.com
-2. Include detailed description
-3. Provide reproduction steps if possible
-4. Allow time for investigation before disclosure
+1. Include detailed description
+1. Provide reproduction steps if possible
+1. Allow time for investigation before disclosure
 
 ### Security Best Practices
 

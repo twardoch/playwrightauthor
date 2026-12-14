@@ -47,10 +47,11 @@ pytest -m "performance"
 ## Best Practices
 
 1. **Use Fixtures**: Use pytest fixtures for browser setup
-2. **Profile Isolation**: Use different profiles for different test categories
-3. **Error Recovery**: Implement error handling and cleanup
-4. **Timeouts**: Set appropriate timeouts for network operations
-5. **Parallel Safe**: Ensure tests can run in parallel without conflicts
+1. **Profile Isolation**: Use different profiles for different test categories
+1. **Error Recovery**: Implement error handling and cleanup
+1. **Timeouts**: Set appropriate timeouts for network operations
+1. **Parallel Safe**: Ensure tests can run in parallel without conflicts
+
 ## Explicit live-browser opt-in
 
 The root test run uses the offline tests directory. To run these live-browser

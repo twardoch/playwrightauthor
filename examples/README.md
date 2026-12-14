@@ -5,6 +5,7 @@ This directory contains example scripts demonstrating how to use PlaywrightAutho
 ## Scraping Examples
 
 ### GitHub Notifications Scraper
+
 **File:** `scrape_github_notifications.py`
 
 Scrapes your GitHub notifications after a single login.
@@ -14,11 +15,13 @@ python examples/scrape_github_notifications.py
 ```
 
 **Features:**
+
 - Automatic session persistence (log in once, stay logged in)
 - Extracts notification titles and repository names
 - Handles logout states without crashing
 
 ### LinkedIn Feed Scraper
+
 **File:** `scrape_linkedin_feed.py`
 
 Scrapes posts from your LinkedIn feed, including infinite scroll support.
@@ -28,6 +31,7 @@ python examples/scrape_linkedin_feed.py
 ```
 
 **Features:**
+
 - Extracts post headlines, authors, and timestamps
 - Loads additional posts via infinite scroll
 - Prevents duplicate posts during scrolling
@@ -36,18 +40,20 @@ python examples/scrape_linkedin_feed.py
 ## First Time Setup
 
 1. Install PlaywrightAuthor:
+
    ```bash
    pip install playwrightauthor
    ```
 
-2. Run any example:
+1. Run any example:
+
    ```bash
    python examples/scrape_github_notifications.py
    ```
 
-3. **First run:** A browser window opens. Log into the service manually.
+1. **First run:** A browser window opens. Log into the service manually.
 
-4. **Future runs:** The script uses your saved session automatically.
+1. **Future runs:** The script uses your saved session automatically.
 
 ## Tips
 

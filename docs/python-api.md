@@ -50,13 +50,13 @@ asyncio.run(main())
 
 ## Constructor Arguments
 
-| Argument | Meaning |
-| --- | --- |
-| `profile` | Persistent profile name. Defaults to `default`. |
-| `service` | Human-readable service name for the interactive dialog. |
-| `task` | Task text shown in the interactive dialog. |
-| `suppress_dialog` | If `True`, skip the interactive dialog. |
-| `verbose` | Enable detailed log output. |
+| Argument          | Meaning                                                 |
+| ----------------- | ------------------------------------------------------- |
+| `profile`         | Persistent profile name. Defaults to `default`.         |
+| `service`         | Human-readable service name for the interactive dialog. |
+| `task`            | Task text shown in the interactive dialog.              |
+| `suppress_dialog` | If `True`, skip the interactive dialog.                 |
+| `verbose`         | Enable detailed log output.                             |
 
 ## Interactive Dialogs
 

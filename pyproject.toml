@@ -6,30 +6,28 @@ build-backend = "hatchling.build"
 [project]
 name = "playwrightauthor"
 dynamic = ["version"]
-authors = [
-    { name = "Adam Twardoch", email = "adam+github@twardoch.com" },
-]
+authors = [{ name = "Adam Twardoch", email = "adam+github@twardoch.com" }]
 description = "Your personal, authenticated browser for Playwright, ready in one line of code."
 readme = "README.md"
 requires-python = ">=3.12"
 classifiers = [
-    "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
 ]
 dependencies = [
-    "playwright",
-    "rich",
-    "fire",
-    "loguru",
-    "platformdirs",
-    "requests",
-    "psutil",
-    "prompt_toolkit>=3.0.0",
-    "html2text>=2025.4.15",
-    "tomli-w>=1.2.0",
-    "httpx>=0.28.1",
-    "filelock>=3.20",
+  "playwright",
+  "rich",
+  "fire",
+  "loguru",
+  "platformdirs",
+  "requests",
+  "psutil",
+  "prompt_toolkit>=3.0.0",
+  "html2text>=2025.4.15",
+  "tomli-w>=1.2.0",
+  "httpx>=0.28.1",
+  "filelock>=3.20",
 ]
 
 [project.optional-dependencies]
@@ -54,22 +52,31 @@ packages = ["src/playwrightauthor"]
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "/src", "/tests", "/examples", "/docs",
-    "/scripts/verify_headless_launch.py", "/scripts/verify_sessions.py",
-    "/scripts/verify_optional_engines.py", "/scripts/verify_macos_attention.py",
-    "/README.md", "/LICENSE", "/CHANGELOG.md", "/DEPENDENCIES.md",
-    "/pyproject.toml", "/test.sh",
+  "/src",
+  "/tests",
+  "/examples",
+  "/docs",
+  "/scripts/verify_headless_launch.py",
+  "/scripts/verify_sessions.py",
+  "/scripts/verify_optional_engines.py",
+  "/scripts/verify_macos_attention.py",
+  "/README.md",
+  "/LICENSE",
+  "/CHANGELOG.md",
+  "/DEPENDENCIES.md",
+  "/pyproject.toml",
+  "/test.sh",
 ]
 
 [dependency-groups]
 dev = [
-    "pytest",
-    "pytest-mock",
-    "pytest-timeout",
-    "pytest-anyio",
-    "ruff",
-    "mypy",
-    "types-requests",
+  "pytest",
+  "pytest-mock",
+  "pytest-timeout",
+  "pytest-anyio",
+  "ruff",
+  "mypy",
+  "types-requests",
 ]
 
 [tool.ruff]
@@ -79,16 +86,16 @@ extend-exclude = ["_version.py"]
 
 [tool.ruff.lint]
 select = [
-    "E",  # pycodestyle errors
-    "W",  # pycodestyle warnings
-    "F",  # pyflakes
-    "I",  # isort
-    "B",  # flake8-bugbear
-    "C4", # flake8-comprehensions
-    "UP", # pyupgrade
+  "E",  # pycodestyle errors
+  "W",  # pycodestyle warnings
+  "F",  # pyflakes
+  "I",  # isort
+  "B",  # flake8-bugbear
+  "C4", # flake8-comprehensions
+  "UP", # pyupgrade
 ]
 ignore = [
-    "E501", # line too long, handled by formatter
+  "E501", # line too long, handled by formatter
 ]
 
 [tool.ruff.format]
@@ -104,11 +111,11 @@ known-first-party = ["playwrightauthor"]
 testpaths = ["tests"]
 norecursedirs = ["private", ".venv", "node_modules", "dist"]
 markers = [
-    "asyncio: marks tests as async (using pytest-asyncio)",
-    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
-    "benchmark: marks tests as benchmark tests (requires pytest-benchmark)",
-    "integration: marks tests as integration tests",
-    "real_browser: marks tests that require a live Chrome browser",
+  "asyncio: marks tests as async (using pytest-asyncio)",
+  "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+  "benchmark: marks tests as benchmark tests (requires pytest-benchmark)",
+  "integration: marks tests as integration tests",
+  "real_browser: marks tests that require a live Chrome browser",
 ]
 
 [tool.mypy]
