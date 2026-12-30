@@ -22,25 +22,46 @@ def notify_interactive_task(
     profile: str,
     service: str | None = None,
     suppress: bool = False,
+    port: int = 0,
+    engine: str = "chrome",
+    profile_dir: str = "",
 ) -> bool:
-    """Show an interactive-browser task notice unless suppressed."""
+    """Say which browser window needs the user, without blocking the script.
+
+    Args:
+        task: What the user should do there.
+        profile: Name of the browser profile.
+        service: Site or service, for example "PyPI".
+        suppress: Show nothing.
+        port: Debug port of the browser; lets the note bring that window forward.
+        profile_dir: Folder of the profile; does the same when there is no port.
+        engine: Browser engine; the note shows the name of its application.
+    """
     if suppress:
         return True
 
-    service_line = f"Service: {service}" if service else "Service: not specified"
+    import sys
+
+    from playwrightauthor.notice import BROWSERS, requester, show_notice
+
+    browser = BROWSERS.get(engine, engine)
+    closing = "This note does not block anything." + (
+        " It closes after the command ends." if sys.platform == "darwin" else ""
+    )
     message = "\n".join(
         [
-            "PlaywrightAuthor opened a persistent browser profile for an interactive task.",
+            f"Go to the “{browser}” window.",
+            "It is a separate app, not your usual browser.",
             "",
-            service_line,
-            f"Profile: {profile}",
-            f"Task: {task}",
+            f"Site: {service or 'the page open in that window'}",
+            f"Browser profile: {profile}",
+            f"To do: {task}",
             "",
-            "Use the browser window to finish any required sign-in, consent, captcha, or other manual check.",
-            "After that, return to the command or script that requested this browser.",
+            closing,
         ]
     )
-    return dialog(message, title="PlaywrightAuthor needs your browser")
+    title = f"{requester()} needs you in {browser}"
+    return show_notice(message, title, port, profile_dir)
 
 
 def dialog(message: str, title: str = "Message", ok_cancel: bool = False) -> bool:
@@ -160,5 +181,13 @@ def dialog(message: str, title: str = "Message", ok_cancel: bool = False) -> boo
 
 
 if __name__ == "__main__":
-    confirmed = dialog("Proceed with the operation?", "dialognano demo", ok_cancel=True)
-    dialog("You chose: %s" % ("OK" if confirmed else "Cancel"), "dialognano demo")
+    import sys
+
+    # `notice.py` runs this file to show a dialog in a process of its own.
+    if len(sys.argv) == 3:
+        dialog(sys.argv[1], sys.argv[2])
+    else:
+        confirmed = dialog(
+            "Proceed with the operation?", "dialognano demo", ok_cancel=True
+        )
+        dialog("You chose: %s" % ("OK" if confirmed else "Cancel"), "dialognano demo")

@@ -6,6 +6,15 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### The browser note names its window and no longer blocks (2026-12-30)
+
+- The modal "PlaywrightAuthor needs your browser" dialog is now a floating note
+  that does not stop the script or take the focus. It names the command that needs
+  you, the browser application, site, profile and task.
+- macOS: "Show Browser Window" brings that window to the front; the note closes
+  after the command ends. Windows and Linux: a plain dialog in its own process.
+- The text is also printed to stderr.
+
 ### Chrome installs where it is looked for; clearer port errors (2026-12-15)
 
 - Chrome for Testing is now downloaded into PlaywrightAuthor's own cache. Before, it

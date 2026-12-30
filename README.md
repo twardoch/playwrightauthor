@@ -44,7 +44,7 @@ playwrightauthor profile list
 playwrightauthor profile show --name google-primary
 ```
 
-When a browser opens for sign-in, consent, captcha, or another manual step, PlaywrightAuthor shows a small `dialognano` prompt describing the service, profile, and task. Suppress it from Python with `suppress_dialog=True` or from the CLI with `--suppress-dialog`.
+When a browser opens for sign-in, consent, captcha, or another manual step, PlaywrightAuthor shows a small floating note that names the browser window, service, profile, and task. It does not block your script. Suppress it from Python with `suppress_dialog=True` or from the CLI with `--suppress-dialog`.
 
 ## Python API
 

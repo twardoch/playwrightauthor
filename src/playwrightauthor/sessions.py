@@ -70,6 +70,8 @@ class BrowserSession(SessionOptions):
                     profile=self.profile,
                     service=self.service,
                     suppress=self.suppress_dialog,
+                    engine=self.engine,
+                    profile_dir=str(self.profile_dir),
                 )
             return self
         except BaseException:
@@ -150,6 +152,8 @@ class AsyncBrowserSession(SessionOptions):
                     profile=self.profile,
                     service=self.service,
                     suppress=self.suppress_dialog,
+                    engine=self.engine,
+                    profile_dir=str(self.profile_dir),
                 )
             return self
         except BaseException:

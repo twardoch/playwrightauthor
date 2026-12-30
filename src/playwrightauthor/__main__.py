@@ -1258,6 +1258,8 @@ class Cli:
                     profile=profile,
                     service=service,
                     suppress=suppress_dialog,
+                    port=debug_port,
+                    engine=config.browser.engine,
                 )
 
             # Launch browser (don't just ensure it's running)

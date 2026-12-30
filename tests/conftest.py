@@ -94,3 +94,6 @@ def _no_real_dialog(monkeypatch):
     monkeypatch.setattr(
         "playwrightauthor.dialognano.dialog", MagicMock(return_value=True)
     )
+    monkeypatch.setattr(
+        "playwrightauthor.notice.show_notice", MagicMock(return_value=True)
+    )

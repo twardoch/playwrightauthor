@@ -246,6 +246,10 @@ class Browser:
             profile=self.profile,
             service=self.service,
             suppress=self.suppress_dialog,
+            port=self.state_manager.get_profile_debug_port(
+                self.profile, self.config.browser.debug_port
+            ),
+            engine=self.config.browser.engine,
         )
 
     def __exit__(self, exc_type, exc_val, exc_tb):
@@ -567,6 +571,10 @@ class AsyncBrowser:
             profile=self.profile,
             service=self.service,
             suppress=self.suppress_dialog,
+            port=self.state_manager.get_profile_debug_port(
+                self.profile, self.config.browser.debug_port
+            ),
+            engine=self.config.browser.engine,
         )
 
     async def __aexit__(self, exc_type, exc_val, exc_tb):

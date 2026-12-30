@@ -3,14 +3,15 @@
 
 from unittest.mock import Mock
 
-from playwrightauthor import dialognano
+from playwrightauthor import dialognano, notice
 
 
 def test_interactive_notice_is_intercepted_by_offline_fixture():
-    assert isinstance(dialognano.dialog, Mock), (
-        "Unit tests must never call native dialog UI"
-    )
+    assert isinstance(dialognano.dialog, Mock) and isinstance(
+        notice.show_notice, Mock
+    ), "Unit tests must never call native dialog UI"
     assert (
         dialognano.notify_interactive_task(task="fixture", profile="unit-test") is True
     )
-    dialognano.dialog.assert_called_once()
+    notice.show_notice.assert_called_once()
+    dialognano.dialog.assert_not_called()

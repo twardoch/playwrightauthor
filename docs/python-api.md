@@ -53,21 +53,24 @@ asyncio.run(main())
 | Argument          | Meaning                                                 |
 | ----------------- | ------------------------------------------------------- |
 | `profile`         | Persistent profile name. Defaults to `default`.         |
-| `service`         | Human-readable service name for the interactive dialog. |
-| `task`            | Task text shown in the interactive dialog.              |
-| `suppress_dialog` | If `True`, skip the interactive dialog.                 |
+| `service`         | Human-readable service name for the interactive note. |
+| `task`            | Task text shown in the interactive note.                |
+| `suppress_dialog` | If `True`, skip the interactive note.                   |
 | `verbose`         | Enable detailed log output.                             |
 
-## Interactive Dialogs
+## Interactive Notes
 
 By default, opening a browser through `Browser`, `AsyncBrowser`, or `playwrightauthor run` calls `dialognano.notify_interactive_task()`.
 
-The dialog explains:
+The note does not block the script and does not take the focus. It names:
 
-- why the browser opened;
-- which profile is being used;
-- which service is expected;
-- what manual step the user should complete.
+- the command that needs you and the browser application to go to;
+- the site and the browser profile;
+- the manual step to complete.
+
+On macOS it is a small floating panel. **Show Browser Window** brings the right window to the front. The panel appears when the browser is open and closes after the command ends. Windows and Linux show a plain dialog from a separate process. The text is also printed to stderr.
+
+Pass `service` and `task` so that the note is specific.
 
 Suppress it when running unattended:
 

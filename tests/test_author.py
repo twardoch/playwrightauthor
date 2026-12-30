@@ -24,12 +24,14 @@ def test_browser_notifies_interactive_task(monkeypatch) -> None:
     )
     browser._notify_interactive_task()
 
+    assert calls[0].pop("port") > 0
     assert calls == [
         {
             "task": "Sign in if prompted.",
             "profile": "google-primary",
             "service": "Gemini",
             "suppress": True,
+            "engine": "chrome",
         }
     ]
 

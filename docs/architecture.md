@@ -32,6 +32,7 @@ PlaywrightAuthor is intentionally small. It wraps Playwright setup around a pers
 | `browser/launcher.py`  | Starts Chrome with CDP and profile arguments                |
 | `state_manager.py`     | Stores profile metadata and stable debug ports              |
 | `dialognano.py`        | Native/tkinter/terminal dialog helper                       |
+| `notice.py`            | Floating, non-blocking note that names the browser window   |
 | `connection.py`        | CDP health and retry connection helpers                     |
 | `engines/chrome.py`    | Chrome engine adapter                                       |
 
