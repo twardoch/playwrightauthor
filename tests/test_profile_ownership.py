@@ -1,6 +1,7 @@
 # this_file: tests/test_profile_ownership.py
 """Profile identity and lease regressions, independent of browser fixtures."""
 
+import sys
 from pathlib import Path
 from unittest.mock import MagicMock
 
@@ -35,7 +36,8 @@ def test_profile_lease_rejects_another_writer_and_releases(tmp_path):
     second.acquire()
     second.release()
     second.release()
-    assert first.directory.stat().st_mode & 0o777 == 0o700
+    if sys.platform != "win32":  # Windows has no such permission bits.
+        assert first.directory.stat().st_mode & 0o777 == 0o700
 
 
 def test_attachment_requires_exact_profile_mode_and_executable(tmp_path):

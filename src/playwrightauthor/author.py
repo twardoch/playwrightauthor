@@ -225,7 +225,7 @@ class Browser:
                 return self.browser.new_page()
 
         # Attach the helper method to the browser object
-        self.browser.get_page = get_page
+        self.browser.get_page = get_page  # type: ignore[attr-defined]
 
         return self.browser
 
@@ -550,7 +550,7 @@ class AsyncBrowser:
                     return page
             return await context.new_page()
 
-        self.browser.get_page = get_page
+        self.browser.get_page = get_page  # type: ignore[attr-defined]
         self.logger.info("Async browser session started.")
         return self.browser
 

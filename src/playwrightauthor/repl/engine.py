@@ -47,7 +47,7 @@ class ReplEngine:
         history_file = config_dir() / "repl_history.txt"
         history_file.parent.mkdir(parents=True, exist_ok=True)
 
-        self.session = PromptSession(
+        self.session: PromptSession[str] = PromptSession(
             lexer=PygmentsLexer(PythonLexer),
             completer=PlaywrightCompleter(),
             history=FileHistory(str(history_file)),

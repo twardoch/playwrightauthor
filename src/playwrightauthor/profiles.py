@@ -3,6 +3,7 @@
 
 import re
 import socket
+import sys
 from pathlib import Path
 
 import psutil
@@ -139,10 +140,14 @@ def _port_owner(port: int) -> str | None:
     return None
 
 
+# Windows needs about two seconds to refuse a connection to a free port.
+_REFUSAL_SECONDS = 5.0 if sys.platform == "win32" else 0.2
+
+
 def require_free_debug_port(port: int) -> None:
     """A listening port without a verified browser owner is a collision, not a session."""
     try:
-        with socket.create_connection(("127.0.0.1", port), timeout=0.2):
+        with socket.create_connection(("127.0.0.1", port), timeout=_REFUSAL_SECONDS):
             pass
     except ConnectionRefusedError:
         return

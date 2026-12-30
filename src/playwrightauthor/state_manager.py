@@ -63,7 +63,7 @@ class StateManager:
 
         try:
             with open(self.state_file, encoding="utf-8") as f:
-                state = json.load(f)
+                state: BrowserState = json.load(f)
 
             # Migrate if needed
             if state.get("version", 0) < self.CURRENT_VERSION:

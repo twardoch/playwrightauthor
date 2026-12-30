@@ -1,6 +1,7 @@
 # this_file: tests/test_session_cli.py
 """CLI status is read-only and stop requests are restricted to owned sessions."""
 
+import sys
 from unittest.mock import MagicMock
 
 import pytest
@@ -196,7 +197,8 @@ def test_owned_stop_request_is_private_and_token_scoped(tmp_path):
         == "stop_requested"
     )
     request = root / (token + ".stop")
-    assert request.stat().st_mode & 0o777 == 0o600
+    if sys.platform != "win32":  # Windows has no such permission bits.
+        assert request.stat().st_mode & 0o777 == 0o600
 
 
 def test_cli_login_stop_hint_preserves_custom_profile_root(

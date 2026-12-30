@@ -9,6 +9,7 @@
 import asyncio
 import platform
 from pathlib import Path
+from typing import Any
 
 from playwright.async_api import Browser as AsyncBrowser
 from playwright.async_api import Page
@@ -368,7 +369,7 @@ async def _generate_setup_report(page: Page, logger) -> dict:
         current_service = "Microsoft"
         contextual_help = service_guidance.get("Microsoft/Office 365", "")
 
-    report = {
+    report: dict[str, Any] = {
         "timestamp": asyncio.get_event_loop().time(),
         "current_url": current_url,
         "current_service": current_service,

@@ -191,7 +191,9 @@ class BrowserMonitor:
         """Check if process is still running."""
         try:
             process = psutil.Process(pid)
-            return process.is_running() and process.status() != psutil.STATUS_ZOMBIE
+            return bool(
+                process.is_running() and process.status() != psutil.STATUS_ZOMBIE
+            )
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             return False
 
@@ -349,7 +351,9 @@ class AsyncBrowserMonitor:
         """Check if process is still running."""
         try:
             process = psutil.Process(pid)
-            return process.is_running() and process.status() != psutil.STATUS_ZOMBIE
+            return bool(
+                process.is_running() and process.status() != psutil.STATUS_ZOMBIE
+            )
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             return False
 

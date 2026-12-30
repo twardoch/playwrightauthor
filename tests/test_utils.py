@@ -38,9 +38,8 @@ def test_state_manager_returns_profile_summaries_with_debug_ports(tmp_path):
 
     assert summaries["default"]["debug_port"] == 9222
     assert summaries["google-primary"]["debug_port"] > 9222
-    assert summaries["google-primary"]["user_data_dir"].endswith(
-        "profiles/google-primary"
-    )
+    folder = Path(summaries["google-primary"]["user_data_dir"])
+    assert folder.parts[-2:] == ("profiles", "google-primary")
 
 
 def test_state_manager_returns_one_profile_summary(tmp_path):
@@ -51,7 +50,7 @@ def test_state_manager_returns_one_profile_summary(tmp_path):
     summary = state.profile_summary("google-primary", base_port=9222)
 
     assert summary["debug_port"] > 9222
-    assert summary["user_data_dir"].endswith("profiles/google-primary")
+    assert Path(summary["user_data_dir"]).parts[-2:] == ("profiles", "google-primary")
 
 
 class TestPaths:
@@ -88,7 +87,7 @@ class TestPaths:
         """Test install_dir() with a custom cache directory."""
         mock_cache_dir.return_value = "/custom/cache"
         path = install_dir()
-        assert str(path) == "/custom/cache/browser"
+        assert path == Path("/custom/cache/browser")
         mock_cache_dir.assert_called_once_with("playwrightauthor")
 
 

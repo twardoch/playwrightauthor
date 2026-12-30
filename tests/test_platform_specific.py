@@ -36,8 +36,8 @@ class TestPlatformSpecificChromeFinding:
         """Test Windows Chrome path generation."""
         paths = list(_get_windows_chrome_paths())
 
-        # Should return multiple paths
-        assert len(paths) > 5
+        # Our cache (64 and 32 bit) and both Program Files folders
+        assert len(paths) >= 4
 
         # Should include common Chrome locations
         path_strings = [str(p) for p in paths]
@@ -235,27 +235,12 @@ class TestPlatformSpecificPaths:
             temp_path.unlink()
 
     @pytest.mark.skipif(sys.platform != "win32", reason="Windows-specific test")
-    def test_windows_where_command(self):
-        """Test Windows 'where' command integration."""
-        # This test verifies that the where command is attempted
+    def test_windows_everyday_chrome_is_not_used(self):
+        """Everyday Chrome on PATH is never used, only Chrome for Testing."""
         with patch("subprocess.run") as mock_run:
-            mock_run.return_value = MagicMock(
-                returncode=0, stdout="C:\\Program Files\\Chrome\\chrome.exe\n"
-            )
-
-            paths = list(_get_windows_chrome_paths())
-            path_strings = [str(p) for p in paths]
-
-            # Verify where command was called
-            mock_run.assert_called_with(
-                ["where", "chrome.exe"],
-                capture_output=True,
-                text=True,
-                timeout=5,
-            )
-
-            # Verify the path from where command is included
-            assert "C:\\Program Files\\Chrome\\chrome.exe" in path_strings
+            paths = [str(p) for p in _get_windows_chrome_paths()]
+        mock_run.assert_not_called()
+        assert not any("Google\\Chrome\\" in p for p in paths)
 
     @pytest.mark.skipif(
         not sys.platform.startswith("linux"), reason="Linux-specific test"
@@ -294,13 +279,10 @@ class TestCrossplatformCompatibility:
         assert all(isinstance(p, Path) for p in paths)
 
     def test_environment_variable_handling(self):
-        """Test environment variable handling across platforms."""
-        # Test with custom environment variables
-        with patch.dict(os.environ, {"LOCALAPPDATA": "/custom/local"}):
-            if sys.platform == "win32":
-                paths = list(_get_windows_chrome_paths())
-                path_strings = [str(p) for p in paths]
-                assert any("/custom/local" in p for p in path_strings)
+        """The Windows search follows the ProgramFiles variable."""
+        with patch.dict(os.environ, {"ProgramFiles": "/custom/programs"}):
+            paths = [p.as_posix() for p in _get_windows_chrome_paths()]
+        assert "/custom/programs/Google/Chrome for Testing/chrome.exe" in paths
 
     def test_home_directory_expansion(self):
         """Test home directory handling."""

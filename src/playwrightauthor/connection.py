@@ -51,7 +51,8 @@ class ConnectionHealthChecker:
         try:
             response = requests.get(f"{self.base_url}/json/version", timeout=timeout)
             if response.status_code == 200:
-                return response.json()
+                info: dict[str, Any] = response.json()
+                return info
         except (requests.RequestException, ConnectionError, json.JSONDecodeError):
             pass
         return None

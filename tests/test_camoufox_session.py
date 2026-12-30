@@ -2,6 +2,7 @@
 """Optional Camoufox identity stays stable and private across mode changes."""
 
 import json
+import sys
 from unittest.mock import Mock
 
 import pytest
@@ -25,7 +26,8 @@ def test_camoufox_keeps_generated_identity_and_separates_profile(tmp_path, monke
     assert (
         json.loads(identity.read_text())["config"]["navigator.hardwareConcurrency"] == 8
     )
-    assert identity.stat().st_mode & 0o777 == 0o600
+    if sys.platform != "win32":  # Windows has no such permission bits.
+        assert identity.stat().st_mode & 0o777 == 0o600
     saved_bytes = identity.read_bytes()
     second = SessionOptions(
         engine="camoufox", profile="primary", mode="interactive", profile_root=tmp_path

@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Windows, and a green CI (2026-12-30)
+
+- Windows: a free debug port was reported as taken, so a new browser could not
+  start. Windows refuses a connection only after about two seconds; we now wait.
+- CI: the type check, the Windows tests and the integration jobs work again.
+
 ### The browser note names its window and no longer blocks (2026-12-30)
 
 - The modal "PlaywrightAuthor needs your browser" dialog is now a floating note

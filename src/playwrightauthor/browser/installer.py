@@ -75,7 +75,7 @@ def _fetch_lkgv_data(logger, timeout: int = 30) -> dict:
         response.raise_for_status()
 
         try:
-            data = response.json()
+            data: dict = response.json()
         except json.JSONDecodeError as e:
             raise BrowserInstallationError(
                 f"Invalid JSON response from LKGV API: {e}"
@@ -283,7 +283,7 @@ def _fetch_specific_version_data(
             ) from e
 
         # Find the specific version
-        versions = data.get("versions", [])
+        versions: list[dict] = data.get("versions", [])
         for version_data in versions:
             if version_data.get("version") == version:
                 logger.debug(f"Found version {version} in known-good-versions")

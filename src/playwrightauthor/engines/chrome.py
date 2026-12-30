@@ -72,7 +72,7 @@ class ChromeEngineAdapter(EngineAdapter):
         retry_delay = self.config.network.retry_delay
         timeout = self.config.browser.timeout // 1000
 
-        browser = connect_with_retry(
+        browser: SyncBrowser = connect_with_retry(
             playwright_chromium,
             debug_port,
             max_retries=max_retries,
@@ -133,7 +133,7 @@ class AsyncChromeEngineAdapter(AsyncEngineAdapter):
         retry_delay = self.config.network.retry_delay
         timeout = self.config.browser.timeout // 1000
 
-        browser = await async_connect_with_retry(
+        browser: AsyncBrowser = await async_connect_with_retry(
             playwright_chromium,
             debug_port,
             max_retries=max_retries,

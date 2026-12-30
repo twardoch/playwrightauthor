@@ -17,8 +17,8 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python-version: ["3.12"]
         include:
-          # Test on older macOS with x64 architecture
-          - os: macos-13
+          # macOS with x64 architecture
+          - os: macos-15-intel
             python-version: "3.12"
     steps:
       - uses: actions/checkout@v4
@@ -95,6 +95,7 @@ jobs:
         uses: astral-sh/setup-uv@v4
         with:
           enable-cache: true
+          cache-dependency-glob: "**/pyproject.toml"
       - name: Install package
         run: |
           uv venv
