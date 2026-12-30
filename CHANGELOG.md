@@ -10,6 +10,8 @@ All notable changes to this project will be documented in this file.
 
 - Windows: a free debug port was reported as taken, so a new browser could not
   start. Windows refuses a connection only after about two seconds; we now wait.
+- Windows: Chrome for Testing can be installed; `npx` is found there. Without Node.js the
+  error now says what to install.
 - Windows: the CLI no longer crashes on symbols when its output is redirected.
 - CI: the type check, the Windows tests and the integration jobs work again.
 

@@ -9,6 +9,9 @@ import sys
 def test_cli_when_output_is_cp1252_then_symbols_do_not_crash():
     code = (
         "import sys, fire, playwrightauthor.__main__ as cli;"
+        "raw = sys.stdout;"
+        # Like colorama on Windows: a wrapper that is not a TextIOWrapper.
+        "sys.stdout = type('Wrapped', (), {'write': raw.write, 'flush': raw.flush})();"
         "fire.Fire = lambda component: print('\\u274c done');"
         "cli.main()"
     )

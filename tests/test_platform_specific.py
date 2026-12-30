@@ -153,18 +153,33 @@ class TestPlatformSpecificChromeFinding:
 
         mock_run.return_value = MagicMock(returncode=0, stdout="", stderr="")
 
-        with patch(
-            "playwrightauthor.browser.installer.install_dir", return_value=tmp_path
+        npx = r"C:\Program Files\nodejs\npx.cmd"  # Windows needs the full path.
+        with (
+            patch(
+                "playwrightauthor.browser.installer.install_dir", return_value=tmp_path
+            ),
+            patch("playwrightauthor.browser.installer.shutil.which", return_value=npx),
         ):
             install_from_lkgv(self.logger, version=None, max_retries=1)
 
         mock_run.assert_called_once()
         command = mock_run.call_args.args[0]
-        assert command[:3] == ["npx", "--yes", "@puppeteer/browsers"]
+        assert command[:3] == [npx, "--yes", "@puppeteer/browsers"]
         assert command[3:5] == ["install", "chrome@stable"]
         assert command[5:] == ["--path", str(tmp_path)], (
             "without --path the browser lands in the current directory"
         )
+
+    def test_install_when_node_is_missing_then_says_what_to_install(self):
+        """No retries and no "file not found": the user needs Node.js."""
+        from playwrightauthor.browser.installer import install_from_lkgv
+        from playwrightauthor.exceptions import BrowserInstallationError
+
+        with (
+            patch("playwrightauthor.browser.installer.shutil.which", return_value=None),
+            pytest.raises(BrowserInstallationError, match="Install Node.js"),
+        ):
+            install_from_lkgv(self.logger)
 
     def test_puppeteer_paths_search_our_install_dir_newest_first(self, tmp_path):
         """A `--path install_dir()` install is found, and 159 sorts above 99."""

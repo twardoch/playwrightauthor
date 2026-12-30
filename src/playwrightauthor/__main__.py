@@ -1307,7 +1307,8 @@ class Cli:
 def main() -> None:
     """Main entry point with enhanced error handling for mistyped commands."""
     # Redirected output on Windows is often cp1252: replace symbols, do not crash.
-    for stream in (sys.stdout, sys.stderr):
+    # Use the original streams: importing fire lets colorama wrap sys.stdout there.
+    for stream in (sys.__stdout__, sys.__stderr__):
         if isinstance(stream, io.TextIOWrapper):
             stream.reconfigure(errors="replace")
 

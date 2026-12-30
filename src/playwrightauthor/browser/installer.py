@@ -313,6 +313,12 @@ def install_from_lkgv(
         BrowserInstallationError: If installation fails after all retries
         NetworkError: If network operations fail after all retries
     """
+    # On Windows the program is `npx.cmd`, which subprocess finds only by its full path.
+    npx = shutil.which("npx")
+    if npx is None:
+        raise BrowserInstallationError(
+            "npx was not found. Install Node.js (https://nodejs.org), then try again."
+        )
     last_error = None
     browser_ref = f"chrome@{version}" if version else "chrome@stable"
     # --path keeps the download in playwrightauthor's own cache. Without it
@@ -321,7 +327,7 @@ def install_from_lkgv(
     target = install_dir()
     target.mkdir(parents=True, exist_ok=True)
     command = [
-        "npx",
+        npx,
         "--yes",
         "@puppeteer/browsers",
         "install",
@@ -339,6 +345,7 @@ def install_from_lkgv(
                 command,
                 capture_output=True,
                 text=True,
+                errors="replace",
                 timeout=600,
             )
             if result.returncode != 0:
