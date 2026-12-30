@@ -75,6 +75,7 @@ class Cli:
                 "Complete manual login in the browser. To finish early: "
                 + shlex.join(stop_command),
                 markup=False,
+                soft_wrap=True,  # The command must stay in one piece for copying.
             )
         try:
             result = command(
@@ -1305,6 +1306,11 @@ class Cli:
 
 def main() -> None:
     """Main entry point with enhanced error handling for mistyped commands."""
+    # Redirected output on Windows is often cp1252: replace symbols, do not crash.
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper):
+            stream.reconfigure(errors="replace")
+
     console = Console()
 
     # Get available commands from Cli class

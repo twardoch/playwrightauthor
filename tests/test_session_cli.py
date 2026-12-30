@@ -218,6 +218,6 @@ def test_cli_login_stop_hint_preserves_custom_profile_root(
         profile_root=custom,
         hold_seconds=0,
     )
-    hint = " ".join(capsys.readouterr().err.split())
-    assert "--profile-root=" in hint and "profiles with spaces" in hint
+    hint = capsys.readouterr().err
+    assert f"'--profile-root={custom}'" in hint  # not wrapped
     assert "--profile=secondary" in hint

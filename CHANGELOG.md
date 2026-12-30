@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 
 - Windows: a free debug port was reported as taken, so a new browser could not
   start. Windows refuses a connection only after about two seconds; we now wait.
+- Windows: the CLI no longer crashes on symbols when its output is redirected.
 - CI: the type check, the Windows tests and the integration jobs work again.
 
 ### The browser note names its window and no longer blocks (2026-12-30)

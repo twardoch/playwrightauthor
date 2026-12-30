@@ -180,7 +180,8 @@ class TestBrowserManagerIntegration:
 
         if process:
             assert process.is_running()
-            assert "chrome" in process.name().lower()
+            # CloakBrowser runs as "Chromium".
+            assert "chrom" in process.name().lower()
         else:
             # No Chrome process is fine too
             assert process is None

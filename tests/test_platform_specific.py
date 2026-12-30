@@ -22,6 +22,7 @@ from playwrightauthor.browser.finder import (
     get_chrome_version,
 )
 from playwrightauthor.utils.logger import configure
+from playwrightauthor.utils.paths import install_dir
 
 
 class TestPlatformSpecificChromeFinding:
@@ -75,23 +76,11 @@ class TestPlatformSpecificChromeFinding:
         not sys.platform.startswith("linux"), reason="Linux-specific test"
     )
     def test_linux_chrome_paths(self):
-        """Test Linux Chrome path generation."""
-        paths = list(_get_linux_chrome_paths())
-
-        # Should return multiple paths
-        assert len(paths) > 10
-
-        # Should include common Chrome locations
-        path_strings = [str(p) for p in paths]
-        assert any("/usr/bin/" in p for p in path_strings)
-        assert any("google-chrome" in p for p in path_strings)
-
-        # Should check snap packages
-        assert any("/snap/bin" in p for p in path_strings)
-
-        # Should check various Chrome variants
-        assert any("chromium" in p for p in path_strings)
-        assert any("google-chrome-stable" in p for p in path_strings)
+        """The Linux search covers our cache and the system folders."""
+        paths = [str(p) for p in _get_linux_chrome_paths()]
+        assert str(install_dir() / "chrome-linux64" / "chrome") in paths
+        assert "/opt/google/chrome-for-testing/chrome" in paths
+        assert "/usr/local/chrome-for-testing/chrome" in paths
 
     def test_find_chrome_executable_with_logger(self):
         """Test find_chrome_executable with logging enabled."""
@@ -245,21 +234,12 @@ class TestPlatformSpecificPaths:
     @pytest.mark.skipif(
         not sys.platform.startswith("linux"), reason="Linux-specific test"
     )
-    def test_linux_which_command(self):
-        """Test Linux 'which' command integration."""
+    def test_linux_everyday_chrome_is_not_used(self):
+        """Everyday Chrome or Chromium on PATH is never used."""
         with patch("subprocess.run") as mock_run:
-            mock_run.return_value = MagicMock(
-                returncode=0, stdout="/usr/local/bin/google-chrome\n"
-            )
-
-            paths = list(_get_linux_chrome_paths())
-            path_strings = [str(p) for p in paths]
-
-            # Verify which command was called
-            assert mock_run.called
-
-            # Verify the path from which command is included
-            assert "/usr/local/bin/google-chrome" in path_strings
+            paths = [str(p) for p in _get_linux_chrome_paths()]
+        mock_run.assert_not_called()
+        assert not any("google-chrome" in p or "chromium" in p for p in paths)
 
 
 class TestCrossplatformCompatibility:
