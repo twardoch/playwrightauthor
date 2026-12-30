@@ -63,7 +63,7 @@ class StateManager:
 
         try:
             with open(self.state_file, encoding="utf-8") as f:
-                state: BrowserState = json.load(f)
+                state = json.load(f)
 
             # Migrate if needed
             if state.get("version", 0) < self.CURRENT_VERSION:
@@ -73,7 +73,7 @@ class StateManager:
                 state = self._migrate_state(state)
 
             logger.debug(f"Loaded state from {self.state_file}")
-            return state
+            return cast(BrowserState, state)
 
         except (OSError, json.JSONDecodeError) as e:
             logger.error(f"Failed to load state file: {e}")
