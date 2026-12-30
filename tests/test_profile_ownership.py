@@ -148,6 +148,9 @@ def test_unverified_listening_debug_port_is_not_reused():
         listener.bind(("127.0.0.1", 0))
         listener.listen()
         port = listener.getsockname()[1]
-        with pytest.raises(ProfileBusy, match="occupied"):
+        with pytest.raises(
+            ProfileBusy, match=f"Debug port {port} is already taken"
+        ) as info:
             require_free_debug_port(port)
+        assert "PLAYWRIGHTAUTHOR_DEBUG_PORT=" in str(info.value)
     require_free_debug_port(port)

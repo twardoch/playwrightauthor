@@ -12,6 +12,7 @@ from pathlib import Path
 import requests
 
 from ..exceptions import BrowserInstallationError, NetworkError
+from ..utils.paths import install_dir
 
 _LKGV_URL = "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json"
 _KNOWN_GOOD_VERSIONS_URL = "https://googlechromelabs.github.io/chrome-for-testing/known-good-versions-with-downloads.json"
@@ -314,7 +315,20 @@ def install_from_lkgv(
     """
     last_error = None
     browser_ref = f"chrome@{version}" if version else "chrome@stable"
-    command = ["npx", "--yes", "@puppeteer/browsers", "install", browser_ref]
+    # --path keeps the download in playwrightauthor's own cache. Without it
+    # @puppeteer/browsers writes into the current working directory, where the
+    # finder never looks.
+    target = install_dir()
+    target.mkdir(parents=True, exist_ok=True)
+    command = [
+        "npx",
+        "--yes",
+        "@puppeteer/browsers",
+        "install",
+        browser_ref,
+        "--path",
+        str(target),
+    ]
 
     for attempt in range(max_retries):
         try:

@@ -106,6 +106,39 @@ def reject_running_profile(directory: Path) -> None:
             continue
 
 
+def port_is_listening(port: int) -> bool:
+    """True when something accepts connections on 127.0.0.1:port."""
+    try:
+        with socket.create_connection(("127.0.0.1", port), timeout=0.2):
+            return True
+    except OSError:
+        return False
+
+
+def find_free_debug_port(start: int = 9223, attempts: int = 100) -> int | None:
+    """The first port from `start` that nothing listens on, or None."""
+    for port in range(start, start + attempts):
+        if not port_is_listening(port):
+            return port
+    return None
+
+
+def _port_owner(port: int) -> str | None:
+    """Name and PID of the process listening on `port`, when psutil can see it."""
+    try:
+        for conn in psutil.net_connections(kind="tcp"):
+            if (
+                conn.laddr
+                and conn.laddr.port == port
+                and conn.status == psutil.CONN_LISTEN
+            ):
+                if conn.pid:
+                    return f"{psutil.Process(conn.pid).name()} (pid {conn.pid})"
+    except (psutil.AccessDenied, psutil.NoSuchProcess, OSError):
+        return None
+    return None
+
+
 def require_free_debug_port(port: int) -> None:
     """A listening port without a verified browser owner is a collision, not a session."""
     try:
@@ -117,6 +150,16 @@ def require_free_debug_port(port: int) -> None:
         raise ProfileBusy(
             "Cannot verify availability of the requested debug port."
         ) from error
+    owner = _port_owner(port)
+    free = find_free_debug_port(port + 1)
+    held_by = f" by {owner}" if owner else " by another program"
+    hint = (
+        f" Use another port, e.g. PLAYWRIGHTAUTHOR_DEBUG_PORT={free}"
+        f" (or the calling tool's debug_port option)."
+        if free
+        else " Choose another port or stop its owner."
+    )
     raise ProfileBusy(
-        "The debug port is already occupied by an unverified process; choose another port or stop its owner explicitly."
+        f"Debug port {port} is already taken{held_by}, which is not a PlaywrightAuthor"
+        f" browser (often your everyday Chrome started with remote debugging).{hint}"
     )

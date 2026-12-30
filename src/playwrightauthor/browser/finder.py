@@ -95,9 +95,19 @@ def _get_macos_chrome_paths() -> Generator[Path, None, None]:
     yield from user_app_paths
 
 
+def _version_key(version_dir: Path) -> tuple[int, ...]:
+    """Sort key for @puppeteer/browsers folders such as `mac_arm-159.0.8154.59`."""
+    numbers = version_dir.name.rpartition("-")[2].split(".")
+    return tuple(int(n) if n.isdigit() else -1 for n in numbers)
+
+
 def _get_puppeteer_chrome_paths() -> Generator[Path, None, None]:
-    """Generate Chrome for Testing paths from the @puppeteer/browsers cache."""
-    cache_dirs = []
+    """Generate Chrome for Testing paths from @puppeteer/browsers caches.
+
+    The installer passes `--path install_dir()`, so our own cache comes first;
+    the default puppeteer caches follow. Newest version first.
+    """
+    cache_dirs = [install_dir()]
     env_cache = os.environ.get("PUPPETEER_CACHE_DIR")
     if env_cache:
         cache_dirs.append(Path(env_cache))
@@ -109,7 +119,7 @@ def _get_puppeteer_chrome_paths() -> Generator[Path, None, None]:
             continue
         seen.add(cache_dir)
         chrome_dir = cache_dir / "chrome"
-        for version_dir in sorted(chrome_dir.glob("*"), reverse=True):
+        for version_dir in sorted(chrome_dir.glob("*"), key=_version_key, reverse=True):
             yield (
                 version_dir
                 / "chrome-mac-arm64"

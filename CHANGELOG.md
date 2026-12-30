@@ -6,6 +6,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Chrome installs where it is looked for; clearer port errors (2026-12-15)
+
+- Chrome for Testing is now downloaded into PlaywrightAuthor's own cache. Before, it
+  went into the current folder and the launch failed with "executable not found".
+- With several versions installed, the newest one is used (numeric comparison).
+- When another program holds the debug port, the error names it and a free port.
+- `clear-cache` help and docs: only the browser is removed; profiles and logins stay.
+
 ### No sign-in dialog when the browser is already open (2026-11-11)
 
 - `Browser`, `AsyncBrowser` and `playwrightauthor browse`/`run` no longer show

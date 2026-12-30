@@ -158,18 +158,35 @@ class TestPlatformSpecificChromeFinding:
         assert any(str(tmp_path) in path for path in path_strings)
 
     @patch("playwrightauthor.browser.installer.subprocess.run")
-    def test_install_uses_puppeteer_browsers_cli(self, mock_run):
-        """Test Chrome installation is delegated to @puppeteer/browsers."""
+    def test_install_uses_puppeteer_browsers_cli(self, mock_run, tmp_path):
+        """Chrome is installed by @puppeteer/browsers into our own cache, not the cwd."""
         from playwrightauthor.browser.installer import install_from_lkgv
 
         mock_run.return_value = MagicMock(returncode=0, stdout="", stderr="")
 
-        install_from_lkgv(self.logger, version=None, max_retries=1)
+        with patch(
+            "playwrightauthor.browser.installer.install_dir", return_value=tmp_path
+        ):
+            install_from_lkgv(self.logger, version=None, max_retries=1)
 
         mock_run.assert_called_once()
         command = mock_run.call_args.args[0]
         assert command[:3] == ["npx", "--yes", "@puppeteer/browsers"]
-        assert command[-2:] == ["install", "chrome@stable"]
+        assert command[3:5] == ["install", "chrome@stable"]
+        assert command[5:] == ["--path", str(tmp_path)], (
+            "without --path the browser lands in the current directory"
+        )
+
+    def test_puppeteer_paths_search_our_install_dir_newest_first(self, tmp_path):
+        """A `--path install_dir()` install is found, and 159 sorts above 99."""
+        for name in ("mac_arm-99.0.0.0", "mac_arm-159.0.8154.59"):
+            (tmp_path / "chrome" / name).mkdir(parents=True)
+        with (
+            patch("playwrightauthor.browser.finder.install_dir", return_value=tmp_path),
+            patch.dict(os.environ, {"PUPPETEER_CACHE_DIR": ""}),
+        ):
+            paths = [str(p) for p in _get_puppeteer_chrome_paths()]
+        assert paths[0].startswith(str(tmp_path / "chrome" / "mac_arm-159.0.8154.59"))
 
 
 class TestPlatformSpecificPaths:

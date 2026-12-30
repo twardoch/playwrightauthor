@@ -185,31 +185,15 @@ class Cli:
 
     def clear_cache(self):
         """
-        Remove all browser installations, profiles, and cached data.
+        Remove the downloaded Chrome for Testing so the next launch reinstalls it.
 
-        This command completely removes the PlaywrightAuthor installation directory,
-        including the Chrome for Testing browser, all user profiles, authentication
-        data, and configuration cache. Use this to start completely fresh or to
-        resolve persistent browser issues.
-
-        Warning:
-            This action is irreversible. All saved authentication sessions, browser
-            profiles, and configuration will be permanently deleted. You will need
-            to re-authenticate to all services after running this command.
-
-        Example Output:
-            Cache found:
-                Removing /Users/user/.playwrightauthor...
-                Cache cleared.
-
-            No cache:
-                Cache directory not found.
+        Only the browser cache (`install_dir()`, e.g. ~/Library/Caches/playwrightauthor/browser)
+        is deleted. Profiles, saved logins and configuration live in the data and config
+        directories and are kept.
 
         Use Cases:
-            - Resolve persistent browser connection issues
-            - Clean up after testing with multiple profiles
-            - Reset to factory defaults before sharing system
-            - Free up disk space (Chrome + profiles can be 200MB+)
+            - Chrome for Testing is missing, corrupted or the wrong version
+            - Free up disk space (Chrome is ~200MB)
         """
         console = Console()
         install_path = install_dir()

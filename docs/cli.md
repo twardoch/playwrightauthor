@@ -44,7 +44,7 @@ playwrightauthor clear-cache
 ```
 
 {: .warning }
-`clear-cache` removes browser installations and profile/session data managed by PlaywrightAuthor. You will need to sign in again.
+`clear-cache` removes the downloaded Chrome for Testing; the next launch reinstalls it. Profiles and saved logins are kept.
 
 ## Profile Commands
 
